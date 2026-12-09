@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Wordmark from '@/components/Wordmark'
+import { BRAND } from '@/lib/i18n'
 import { vehicles } from '@/data/vehicles'
 import { photoCredits, isAiCredit, type CommonsCredit } from '@/lib/photo-credits'
 
 export const metadata: Metadata = {
-  title: 'Bildnachweise · Image credits — EV Compare',
-  description: 'Sources and licences of the vehicle photos used on EV Compare.',
+  title: `Bildnachweise · Image credits — ${BRAND.name}`,
+  description: 'Sources and licences of the vehicle photos used on EV-Vergleich.',
 }
 
 const byId = new Map(vehicles.map((v) => [v.id, v]))
@@ -28,7 +30,7 @@ export default function CreditsPage() {
     <div className="min-h-screen bg-page">
       <header className="bg-surface border-b border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center">
-          <Link href="/" className="font-display font-bold text-base tracking-tight text-ink">EV COMPARE</Link>
+          <Link href="/" aria-label={BRAND.name}><Wordmark /></Link>
         </div>
       </header>
 
@@ -118,7 +120,7 @@ export default function CreditsPage() {
 
         <p className="mt-10">
           <Link href="/" className="inline-flex items-center min-h-11 px-5 rounded-full border border-border bg-surface text-sm font-semibold text-ink">
-            ← EV Compare
+            ← {BRAND.name}
           </Link>
         </p>
       </main>

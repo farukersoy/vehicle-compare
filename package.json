@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "import-data": "node scripts/import-vehicles.mjs",
-    "fetch-images": "node scripts/fetch-images.mjs"
+    "fetch-images": "node scripts/fetch-images.mjs",
+    "import-piehler": "node scripts/import-piehler-csv.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/*.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.2.10",

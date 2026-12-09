@@ -67,6 +67,7 @@ const FIELD_ORDER = [
   'id', 'model', 'brand', 'brandDomain', 'brandColor', 'image', 'type', 'segment', 'silhouette',
   'electricKwh100km', 'fuelL100km', 'co2DirectGkm', 'dataQuality', 'sourceNote',
   'rangeKm', 'tankLiters', 'usableBatteryKwh',
+  'weightKg', 'topographyKwh', 'powerKw', 'powerPs', 'co2WltpGkm', 'source',
 ]
 
 export function renderEntry(v) {

@@ -2,8 +2,10 @@
 
 import VehicleVisual from './VehicleVisual'
 import BrandLogo from './BrandLogo'
-import { IconBolt, IconFuel, IconHome, IconLeaf } from './Icons'
+import { IconBolt, IconClock, IconFuel, IconHome, IconLeaf } from './Icons'
 import { Segmented } from './Controls'
+import ExtrasPanel from './ExtrasPanel'
+import type { Extras, ExtrasResult } from '@/lib/extras'
 import { Vehicle, CostResult, Settings } from '@/types'
 import { fmt2, fmtCO2, fmtCH } from '@/lib/calculations'
 import { Translation } from '@/lib/i18n'
@@ -48,7 +50,8 @@ function RangeBadge({ km, caption, compact = false }: { km: number; caption: str
 
 interface LargeProps {
   vehicle: Vehicle
-  result: CostResult
+  /** null = no figures yet (own vehicle with incomplete input). */
+  result: CostResult | null
   t: Translation
   /** Text for the "this one's cheaper" badge; omit to hide it. */
   cheaperBadgeLabel?: string
@@ -61,12 +64,28 @@ interface LargeProps {
     rate: Settings['chargeRate']
     onChange: (rate: Settings['chargeRate']) => void
   }
+  /** "Weitere Annahmen" panel and its result (compared vehicle only). */
+  extras?: {
+    value: Extras
+    onChange: (next: Extras) => void
+    result: ExtrasResult
+  }
+  /** Input mask for the user's own vehicle; replaces the picture. */
+  customForm?: React.ReactNode
+  /** Shown instead of the figures while `result` is null. */
+  emptyText?: string
 }
 
 export function LargeVehicleCard({
   vehicle, result, t, cheaperBadgeLabel, cheaperBadgeTone = 'green', priority = false, charge,
+  extras, customForm, emptyText,
 }: LargeProps) {
   const showChargeToggle = !vehicle.isReference && !!charge && vehicle.type !== 'HEV'
+  const isCustom = !!customForm
+  const brandLine = isCustom ? (vehicle.brand || t.customVehicle) : vehicle.brand
+  const modelLine = isCustom ? t.customLabel : vehicle.model
+  const rangeCaption = vehicle.isReference ? t.rangeReference : vehicle.type === 'PHEV' ? t.rangeElectric : t.range
+  const time = extras && extras.result.timeCostTotal > 0 ? extras.result : null
 
   return (
     <article className={`bg-surface rounded-xl border border-border ${CARD_SHADOW} flex flex-col h-full`}>
@@ -77,29 +96,33 @@ export function LargeVehicleCard({
         <div className="flex items-start justify-between gap-3 md:min-h-[3rem]">
           <div className="pt-1"><TypePill type={vehicle.type} /></div>
           {vehicle.rangeKm != null && (
-            <RangeBadge km={vehicle.rangeKm} caption={vehicle.isReference ? t.rangeReference : t.range} />
+            <RangeBadge km={vehicle.rangeKm} caption={rangeCaption} />
           )}
         </div>
 
         {/* Identity */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="size-11 rounded-xl bg-sunken flex items-center justify-center flex-shrink-0">
-            <BrandLogo brand={vehicle.brand} size={26} className="text-ink" />
+            <BrandLogo brand={brandLine} size={26} className="text-ink" />
           </div>
           <div className="min-w-0">
             <p className="flex items-center gap-2 font-display font-semibold text-lg leading-tight text-ink">
-              <span className="truncate">{vehicle.brand}</span>
-              <BrandDot color={vehicle.brandColor} />
+              <span className="truncate">{brandLine}</span>
+              {!isCustom && <BrandDot color={vehicle.brandColor} />}
             </p>
-            <p className="text-sm text-muted leading-snug truncate">{vehicle.model}</p>
+            <p className="text-sm text-muted leading-snug truncate">{modelLine}</p>
           </div>
         </div>
 
         <p className="text-[13px] leading-snug text-muted min-h-[1.25rem]">
-          {vehicle.isReference ? t.yourReference : t.typeLabels[vehicle.type]}
+          {vehicle.isReference ? t.yourReference : isCustom ? `${t.customLabel} · ${t.typeLabels[vehicle.type]}` : t.typeLabels[vehicle.type]}
         </p>
 
+        {/* Own vehicle: the input mask takes the place of the picture */}
+        {customForm}
+
         {/* Visual — reserved 16:9 box, so no layout shift */}
+        {!isCustom && (
         <div className="relative aspect-[16/9] rounded-lg bg-sunken overflow-hidden">
           <VehicleVisual vehicle={vehicle} priority={priority} className="p-3"
                          sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 45vw, 420px" />
@@ -120,6 +143,7 @@ export function LargeVehicleCard({
             </span>
           )}
         </div>
+        )}
 
         {/* Cost */}
         <div>
@@ -144,6 +168,9 @@ export function LargeVehicleCard({
             <div aria-hidden className="hidden md:block mt-2 h-[70px]" />
           )}
 
+          {!result ? (
+            <p className="mt-3 text-sm text-muted">{emptyText}</p>
+          ) : (<>
           <div className="flex items-baseline gap-1.5 mt-3">
             <span className="font-display font-semibold text-[32px] sm:text-4xl leading-none tabular-nums text-ink">
               CHF {fmt2(result.costPer100kmCHF)}
@@ -169,7 +196,26 @@ export function LargeVehicleCard({
               </div>
             )}
           </div>
+
+          {/* Value of waiting time: its own line, never part of the energy cost above */}
+          {time && (
+            <div className="mt-2 rounded-lg bg-page px-3 py-2 text-sm">
+              <div className="flex justify-between gap-3">
+                <span className="flex items-center gap-1.5 text-ink font-semibold">
+                  <IconClock size={14} /> {t.timeCost}
+                </span>
+                <span className="font-mono text-ink tabular-nums whitespace-nowrap">CHF {fmt2(time.timeCostPer100km)}<span className="text-xs text-muted">/100 km</span></span>
+              </div>
+              <div className="flex justify-between gap-3 text-xs text-muted">
+                <span>{t.timeCostTotal} {fmtCH(time.km)} km · {t.timeValueNote}</span>
+                <span className="font-mono tabular-nums whitespace-nowrap">CHF {fmtCH(time.timeCostTotal, 2)}</span>
+              </div>
+            </div>
+          )}
+          </>)}
         </div>
+
+        {extras && <ExtrasPanel vehicle={vehicle} value={extras.value} onChange={extras.onChange} t={t} />}
 
         {/* Owner's real billing — reference vehicle only, display only */}
         {vehicle.isReference && vehicle.invoice && (
@@ -195,16 +241,19 @@ export function LargeVehicleCard({
                 <dd className="font-mono text-ink tabular-nums">CHF {fmt2(vehicle.invoice.costPer100kmCHF)}</dd>
               </div>
             </dl>
+            <p className="mt-2 text-xs leading-snug text-muted-page">{t.referenceDataNote}</p>
           </div>
         )}
 
         {/* CO2 */}
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="text-muted truncate">{vehicle.segment}</span>
+          {result && (
           <span className="flex items-center gap-1.5 font-mono text-ink tabular-nums whitespace-nowrap">
             <IconLeaf size={14} className="text-muted" />
             {fmtCO2(result.co2TotalGkm)} g/km CO₂
           </span>
+          )}
         </div>
 
         {/* Data quality — pinned to bottom */}
@@ -212,7 +261,7 @@ export function LargeVehicleCard({
           <span aria-hidden className="mt-1 size-2 rounded-full flex-shrink-0"
                 style={{ background: vehicle.dataQuality === 'measured' ? '#16A37A' : '#94A3B8' }} />
           <span>
-            {vehicle.dataQuality === 'measured' ? t.measured : t.estimated}{' — '}{vehicle.sourceNote}
+            {isCustom ? t.customSource : <>{vehicle.dataQuality === 'measured' ? t.measured : t.estimated}{' — '}{vehicle.sourceNote}</>}
           </span>
         </p>
       </div>
@@ -231,10 +280,12 @@ interface ThumbProps {
   revealDelayMs?: number
   /** Short caption under the range badge (e.g. "Reichweite"). */
   rangeLabel: string
+  /** Caption for plug-in hybrids (electric WLTP range). */
+  rangeLabelPhev?: string
 }
 
 export function ThumbVehicleCard({
-  vehicle, result, isSelected, onClick, revealDelayMs = 0, rangeLabel,
+  vehicle, result, isSelected, onClick, revealDelayMs = 0, rangeLabel, rangeLabelPhev,
 }: ThumbProps) {
   return (
     <button
@@ -255,7 +306,7 @@ export function ThumbVehicleCard({
           <BrandLogo brand={vehicle.brand} size={16} className="text-ink" />
         </div>
         {vehicle.rangeKm != null && (
-          <RangeBadge km={vehicle.rangeKm} caption={rangeLabel} compact />
+          <RangeBadge km={vehicle.rangeKm} caption={vehicle.type === 'PHEV' ? rangeLabelPhev ?? rangeLabel : rangeLabel} compact />
         )}
       </div>
 

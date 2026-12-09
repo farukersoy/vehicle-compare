@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Wordmark from '@/components/Wordmark'
+import { BRAND, translations } from '@/lib/i18n'
 import { vehicles, REFERENCE_VEHICLE_ID } from '@/data/vehicles'
 import { DEFAULT_SETTINGS, fmtCH } from '@/lib/calculations'
 
 export const metadata: Metadata = {
-  title: 'So haben wir gerechnet · How we calculated — EV Compare',
-  description: 'Price basis, data sources and assumptions behind the EV Compare figures.',
+  title: `So haben wir gerechnet · How we calculated — ${BRAND.name}`,
+  description: 'Price basis, data sources and assumptions behind the EV-Vergleich figures.',
 }
 
 // Figures shown on this page come from the same constants the calculator uses.
@@ -21,13 +23,14 @@ interface Section { h: string; p: string[] }
 
 const DE: Section[] = [
   { h: 'Referenzfahrzeug', p: [
-    `Ein Opel Grandland X Hybrid4 (2020). Der Halter hat ${km} km gemessen.`,
-    'Grundlage sind die tatsächlichen Strom- und Benzinrechnungen.',
+    `Ein Opel Grandland X Hybrid4 (2021). Der Halter hat ${km} km gemessen.`,
+    translations.de.referenceDataNote,
     `Seine Durchschnittspreise: CHF ${home}/kWh Strom und CHF ${fuel}/L Benzin.`,
   ] },
   { h: 'Eine Preisbasis für alle', p: [
     `Strom zu Hause CHF ${home}/kWh. Öffentlich CHF ${pub}/kWh (TCS-Median für DC-Schnellladen). Benzin CHF ${fuel}/L.`,
     'Alle Werte gelten für alle Fahrzeuge. Sie lassen sich in den Einstellungen ändern.',
+    'Standzeit am Schnelllader: CHF 50.--/Std (optional, siehe Eingabe).',
     `CO₂: Benzin 2.78 kg pro Liter, Strom ${grid} g pro kWh (Netz-Mix, einstellbar).`,
   ] },
   { h: 'Laden: Startwert', p: [
@@ -38,15 +41,33 @@ const DE: Section[] = [
     'Das Referenzfahrzeug wird immer mit Laden zu Hause gerechnet.',
   ] },
   { h: 'Woher die Vergleichswerte stammen', p: [
-    'Die Werte der Vergleichsfahrzeuge stammen aus einer KI-gestützten Abfrage mit Google Gemini.',
+    'Die Verbrauchswerte der Vergleichsfahrzeuge stammen aus der Berechnungstabelle des Fahrzeughalters (2026) und aus einer KI-gestützten Abfrage mit Google Gemini.',
     'Es sind keine unabhängigen Tests.',
     '«Gemessen» heisst: so aus dieser Abfrage übernommen. «Geschätzt» heisst: angenähert.',
+  ] },
+  { h: 'Eigene Preise statt Tabellenpreise', p: [
+    'Aus der Berechnungstabelle übernehmen wir nur den Verbrauch (kWh und Liter pro 100 km).',
+    'Die Tabelle rechnet mit einem eigenen Preismix: 85 % Laden zu Hause, 15 % Schnellladen, Benzin CHF 1.7055/L. Dazu kommt ein Zuschlag für die Topografie.',
+    `Diese Seite rechnet alle Kosten neu, mit einer Preisbasis für alle (CHF ${home}/kWh, CHF ${pub}/kWh, CHF ${fuel}/L).`,
+    'Deshalb weichen die Kosten leicht von der Tabelle ab.',
+  ] },
+  { h: 'Weitere Annahmen (optional)', p: [
+    'Beim Vergleichsfahrzeug lassen sich Ladestopps und Standzeitkosten wählen. Standard: aus.',
+    'Zeitkosten = Ladestopps pro 1000 km x 22.849 x CHF pro Stopp.',
+    'Sie erscheinen als eigene Zeile «Zeitkosten (Standzeit)». Es ist ein Zeitwert, keine Energiekosten.',
+    'Das Referenzfahrzeug lädt nie öffentlich und hat nie Standzeitkosten.',
+    'Bei Plug-in-Hybriden lässt sich der Anteil rein elektrisch ändern.',
+    'Annahme dafür: 1 Liter Benzin reicht so weit wie 3 kWh Strom. Strom und Benzin werden danach anteilig neu berechnet.',
+  ] },
+  { h: 'Eigenes Fahrzeug', p: [
+    'Sie können eigene Werte eingeben. Sie werden gleich gerechnet wie alle anderen Fahrzeuge.',
+    'Die Eingaben bleiben in Ihrem Browser. Sie werden nicht gesendet.',
   ] },
   { h: 'Plug-in-Hybride', p: [
     'PHEV-Werte gelten für regelmässig geladene Fahrzeuge.',
   ] },
   { h: 'Die grüne Reichweite', p: [
-    'Bei Elektroautos: Reichweite mit voller Batterie.',
+    'Bei Elektroautos: Reichweite mit voller Batterie. Bei Plug-in-Hybriden: elektrische Reichweite nach WLTP.',
     `Beim Referenzfahrzeug: eine gemessene Fahrt von rund ${range} km, mit einer Ladung zu Hause und ohne Zwischenstopp.`,
   ] },
   { h: 'Fotos', p: [
@@ -65,13 +86,14 @@ const DE: Section[] = [
 
 const EN: Section[] = [
   { h: 'Reference car', p: [
-    `An Opel Grandland X Hybrid4 (2020). The owner measured ${km} km.`,
-    'The basis is the actual electricity and petrol bills.',
+    `An Opel Grandland X Hybrid4 (2021). The owner measured ${km} km.`,
+    translations.en.referenceDataNote,
     `The owner's average prices: CHF ${home}/kWh electricity and CHF ${fuel}/L petrol.`,
   ] },
   { h: 'One price basis for all', p: [
     `Home charging CHF ${home}/kWh. Public CHF ${pub}/kWh (TCS median for DC fast charging). Petrol CHF ${fuel}/L.`,
     'These values apply to every vehicle. You can change them in the settings.',
+    'Waiting time at a fast charger: CHF 50.-- per hour (optional, see input).',
     `CO₂: petrol 2.78 kg per litre, electricity ${grid} g per kWh (grid mix, adjustable).`,
   ] },
   { h: 'Charging: starting value', p: [
@@ -82,15 +104,33 @@ const EN: Section[] = [
     'The reference car is always calculated with home charging.',
   ] },
   { h: 'Where the comparison values come from', p: [
-    'The values of the compared vehicles come from an AI-assisted query with Google Gemini.',
+    'The consumption values of the compared vehicles come from the owner\'s calculation sheet (2026) and from an AI-assisted query with Google Gemini.',
     'They are not independent tests.',
     '"Measured" means: taken from that query as stated. "Estimated" means: an approximation.',
+  ] },
+  { h: 'Our prices, not the sheet\'s prices', p: [
+    'From the calculation sheet we take consumption only (kWh and litres per 100 km).',
+    'The sheet uses its own price mix: 85 % home charging, 15 % fast charging, petrol CHF 1.7055/L, plus a surcharge for topography.',
+    `This site recalculates every cost with one price basis for all (CHF ${home}/kWh, CHF ${pub}/kWh, CHF ${fuel}/L).`,
+    'That is why the costs differ slightly from the sheet.',
+  ] },
+  { h: 'More assumptions (optional)', p: [
+    'For the compared car you can choose charging stops and a value for waiting time. Default: off.',
+    'Time cost = charging stops per 1000 km x 22.849 x CHF per stop.',
+    'It is shown as its own line "Time cost (waiting)". It is a value of time, not energy cost.',
+    'The reference car never charges publicly and never has waiting costs.',
+    'For plug-in hybrids you can change the share driven purely electric.',
+    'Assumption: 1 litre of petrol goes as far as 3 kWh of electricity. Electricity and petrol are then recalculated proportionally.',
+  ] },
+  { h: 'Your own vehicle', p: [
+    'You can enter your own values. They are calculated like every other vehicle.',
+    'Your input stays in your browser. It is not sent anywhere.',
   ] },
   { h: 'Plug-in hybrids', p: [
     'PHEV values assume regularly charged vehicles.',
   ] },
   { h: 'The green range badge', p: [
-    'For electric cars: range with a full battery.',
+    'For electric cars: range with a full battery. For plug-in hybrids: electric range according to WLTP.',
     `For the reference car: one measured trip of about ${range} km, with one charge at home and no stop.`,
   ] },
   { h: 'Photos', p: [
@@ -135,7 +175,7 @@ export default function MethodikPage() {
     <div className="min-h-screen bg-page">
       <header className="bg-surface border-b border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center">
-          <Link href="/" className="font-display font-bold text-base tracking-tight text-ink">EV COMPARE</Link>
+          <Link href="/" aria-label={BRAND.name}><Wordmark /></Link>
         </div>
       </header>
 
@@ -154,7 +194,7 @@ export default function MethodikPage() {
 
         <p className="mt-10">
           <Link href="/" className="inline-flex items-center min-h-11 px-5 rounded-full border border-border bg-surface text-sm font-semibold text-ink">
-            ← EV Compare
+            ← {BRAND.name}
           </Link>
         </p>
       </main>

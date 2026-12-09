@@ -629,7 +629,7 @@ export const vehicles: Vehicle[] = [
   {
     id: 'mercedes-eqa-300-4matic',
     model: 'EQA 300 4MATIC',
-    brand: 'Mercedes',
+    brand: 'Mercedes-Benz',
     brandDomain: 'mercedes-benz.com',
     brandColor: '#00ADEF',
     image: '/cars/mercedes-eqa-300-4matic.jpg',
@@ -645,7 +645,7 @@ export const vehicles: Vehicle[] = [
   {
     id: 'mercedes-eqb-350-4matic',
     model: 'EQB 350 4MATIC',
-    brand: 'Mercedes',
+    brand: 'Mercedes-Benz',
     brandDomain: 'mercedes-benz.com',
     brandColor: '#00ADEF',
     image: '/cars/mercedes-eqb-350-4matic.jpg',
@@ -661,7 +661,7 @@ export const vehicles: Vehicle[] = [
   {
     id: 'mercedes-glc-300-e-4matic',
     model: 'GLC 300 e 4MATIC',
-    brand: 'Mercedes',
+    brand: 'Mercedes-Benz',
     brandDomain: 'mercedes-benz.com',
     brandColor: '#00ADEF',
     type: 'PHEV',

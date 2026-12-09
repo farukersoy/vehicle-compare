@@ -1,6 +1,6 @@
 // Brand table used by the one-time import (scripts/import-vehicles.mjs).
 // Names use the exact spelling of the existing dataset in vehicles.ts
-// (e.g. "Mercedes", "Citroën", "Seat", "Skoda", "Mini"); BRAND_ALIASES maps
+// (e.g. "Mercedes-Benz", "Citroën", "Seat", "Skoda", "Mini"); BRAND_ALIASES maps
 // other spellings found in pasted tables onto these names.
 // brandColor is only shown as a tiny dot next to the brand name.
 
@@ -26,7 +26,7 @@ export const BRANDS: Record<string, BrandInfo> = {
   'Land Rover': { domain: 'landrover.com', color: '#005A2B' },
   'Lexus':      { domain: 'lexus.com', color: '#1A1A1A' },
   'Mazda':      { domain: 'mazda.com', color: '#910A2D' },
-  'Mercedes':   { domain: 'mercedes-benz.com', color: '#00ADEF' },
+  'Mercedes-Benz': { domain: 'mercedes-benz.com', color: '#00ADEF' },
   'Mini':       { domain: 'mini.com', color: '#003E7E' },
   'Mitsubishi': { domain: 'mitsubishi-motors.com', color: '#E60012' },
   'Nissan':     { domain: 'nissan.com', color: '#C3002F' },
@@ -58,13 +58,22 @@ export const BRANDS: Record<string, BrandInfo> = {
   'Smart':      { domain: 'smart.com', color: '#1A1A1A' },
   'Xpeng':      { domain: 'xpeng.com', color: '#1A1A1A' },
   'Zeekr':      { domain: 'zeekr.eu', color: '#1A1A1A' },
+
+  // ── Added with the client's sheet (2026) ──
+  'Bentley':    { domain: 'bentleymotors.com', color: '#333F48' },
+  'Ferrari':    { domain: 'ferrari.com', color: '#D40000' },
+  'Fisker':     { domain: 'fiskerinc.com', color: '#1A1A1A' },
+  'GWM':        { domain: 'gwm-global.com', color: '#C8102E' },
+  'Lamborghini': { domain: 'lamborghini.com', color: '#1A1A1A' },
+  'McLaren':    { domain: 'mclaren.com', color: '#FF8000' },
+  'Suzuki':     { domain: 'suzuki.com', color: '#E30613' },
 }
 
 /** Alternative spellings (lower-case) → canonical name in BRANDS. */
 export const BRAND_ALIASES: Record<string, string> = {
-  'mercedes-benz': 'Mercedes',
-  'mercedes benz': 'Mercedes',
-  'mercedes-amg': 'Mercedes',
+  'mercedes': 'Mercedes-Benz',
+  'mercedes benz': 'Mercedes-Benz',
+  'mercedes-amg': 'Mercedes-Benz',
   'vw': 'Volkswagen',
   'citroen': 'Citroën',
   'škoda': 'Skoda',
@@ -74,4 +83,6 @@ export const BRAND_ALIASES: Record<string, string> = {
   'lynk and co': 'Lynk & Co',
   'mg motor': 'MG',
   'smart #': 'Smart',
+  'great wall': 'GWM',
+  'gwm ora': 'GWM',
 }

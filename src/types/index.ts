@@ -33,6 +33,17 @@ export interface Vehicle {
   tankLiters?: number
   /** Usable battery capacity in kWh (from the bulk import, informational). */
   usableBatteryKwh?: number
+  /** Empty (kerb) weight in kg (client's sheet, informational). */
+  weightKg?: number
+  /** Topography surcharge in kWh/100 km already included in electricKwh100km (client's sheet, informational). */
+  topographyKwh?: number
+  /** System power (client's sheet, informational). */
+  powerKw?: number
+  powerPs?: number
+  /** Manufacturer WLTP CO₂ in g/km (informational; the site computes its own CO₂). */
+  co2WltpGkm?: number
+  /** Data origin of an imported entry. */
+  source?: 'piehler-2026'
   /** Owner's real billing figures — display only, never used in calculateCost. */
   invoice?: VehicleInvoice
 }

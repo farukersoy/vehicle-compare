@@ -43,3 +43,9 @@ export const IconCar = (p: IconProps) => (
 export const IconLeaf = (p: IconProps) => (
   <Base {...p}><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" /><path d="M5 19 13 11" /></Base>
 )
+export const IconClock = (p: IconProps) => (
+  <Base {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Base>
+)
+export const IconPlus = (p: IconProps) => (
+  <Base {...p}><path d="M12 5v14M5 12h14" /></Base>
+)

@@ -1,4 +1,4 @@
-import { Vehicle, Settings, CostResult } from '@/types'
+import type { Vehicle, Settings, CostResult } from '@/types'
 
 // ─── Default settings ──────────────────────────────────────────────────────────
 

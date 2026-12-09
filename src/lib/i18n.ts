@@ -1,10 +1,65 @@
 export type Lang = 'de' | 'en'
 
+/**
+ * Brand name, identical on every screen and in every language (header, title,
+ * meta, Open Graph, footer, /methodik, /credits). "EV" is set in bold by the
+ * Wordmark component.
+ */
+export const BRAND = {
+  name: 'EV-Vergleich',
+  /** The bold part of the name. */
+  short: 'EV',
+  /** The rest of the name after the bold part. */
+  rest: '-Vergleich',
+  subtitle: 'Electric Vehicle-Vergleich',
+} as const
+
 export interface TranslationShape {
   tagline: string
   title: string
-  /** "{n}" is replaced with the number of compared vehicles. */
+  /** "{n}" is replaced with the number of compared vehicles; the methodology link follows. */
   subtitle: string
+  /** Settings line under the intro, e.g. "Netz-CO₂ 50 g/kWh". */
+  introGrid: string
+  introFuel: string
+  introPower: string
+  /** Note on the owner's measured data (main page + /methodik). */
+  referenceDataNote: string
+  /** Range-badge caption for plug-in hybrids (electric WLTP range). */
+  rangeElectric: string
+  // ── Part C: optional extra assumptions ──
+  extrasTitle: string
+  extrasHint: string
+  chargingStops: string
+  chargingStopsUnit: string
+  standingCost: string
+  standingCostUnit: string
+  electricShare: string
+  electricShareDefault: string
+  timeCost: string
+  timeCostTotal: string
+  energyOnly: string
+  inclTime: string
+  timeValueNote: string
+  reset: string
+  // ── Part D: custom vehicle ──
+  customVehicle: string
+  customVehicleHint: string
+  customLabel: string
+  customName: string
+  customNamePlaceholder: string
+  customType: string
+  customKwh: string
+  customFuel: string
+  customBattery: string
+  customRange: string
+  customCo2: string
+  optional: string
+  customIncomplete: string
+  /** "{min}" / "{max}" are replaced. */
+  errRange: string
+  errRequired: string
+  customSource: string
   chooseVehicle: string
   vehicles: string
   allBrands: string
@@ -63,7 +118,43 @@ export const translations: Record<Lang, TranslationShape> = {
     tagline: 'Schweiz · Reale Verbrauchsdaten',
     title: 'Echte Verbrauchskosten im Vergleich',
     subtitle:
-      'Gemessene Werte eines Plug-in-Hybrids gegenüber {n} Modellen, auf Basis tatsächlicher Rechnungen.',
+      'Tatsächliche Werte des Referenz-Opel Plug-in-Hybrids im Vergleich mit {n} Modellen.',
+    introGrid: 'Netz-CO₂',
+    introFuel: 'Benzin',
+    introPower: 'Strom',
+    referenceDataNote:
+      "Reale Messdaten des Fahrzeughalters auf 22'849 km, Strom- und Benzinverbrauch gemäss Streckenmix, erfasst mit der myOpel App. Strom: Zählerstand x Stromtarif. Benzin: Quittungen.",
+    rangeElectric: 'elektrisch (WLTP)',
+    extrasTitle: 'Weitere Annahmen (optional)',
+    extrasHint: 'Standardmässig aus. Ändert nur dieses Fahrzeug.',
+    chargingStops: 'Ladestopps',
+    chargingStopsUnit: 'pro 1000 km',
+    standingCost: 'Standzeitkosten',
+    standingCostUnit: 'CHF pro Stopp (halbe Stunde)',
+    electricShare: 'Anteil rein elektrisch',
+    electricShareDefault: 'Standard',
+    timeCost: 'Zeitkosten (Standzeit)',
+    timeCostTotal: 'auf',
+    energyOnly: 'Energie',
+    inclTime: 'inkl. Zeit',
+    timeValueNote: 'Zeitwert, keine Energiekosten.',
+    reset: 'Zurücksetzen',
+    customVehicle: 'Eigenes Fahrzeug',
+    customVehicleHint: 'Eigene Werte eingeben',
+    customLabel: 'Eigene Eingabe',
+    customName: 'Name',
+    customNamePlaceholder: 'z. B. Mein Auto',
+    customType: 'Antrieb',
+    customKwh: 'Strom kWh/100 km',
+    customFuel: 'Benzin l/100 km',
+    customBattery: 'Batterie kWh',
+    customRange: 'WLTP-Reichweite km',
+    customCo2: 'CO₂ g/km',
+    optional: 'optional',
+    customIncomplete: 'Bitte die Pflichtfelder ausfüllen.',
+    errRange: 'Bitte einen Wert von {min} bis {max} eingeben.',
+    errRequired: 'Bitte ausfüllen.',
+    customSource: 'Eigene Eingabe, nur in diesem Browser gespeichert',
     chooseVehicle: 'Fahrzeug zum Vergleichen wählen',
     vehicles: 'Fahrzeuge',
     allBrands: 'Alle Marken',
@@ -82,7 +173,7 @@ export const translations: Record<Lang, TranslationShape> = {
     gridCo2: 'Netz-CO₂',
     typeAll: 'Alle',
     footerSources:
-      'Quellen: Messwerte und Rechnungen des Halters (Referenzfahrzeug) · KI-gestützte Abfrage mit Google Gemini (Vergleichsfahrzeuge) · Preise: Halter, TCS',
+      'Quellen: Messwerte und Rechnungen des Halters (Referenzfahrzeug) · Berechnungstabelle des Halters (2026) und KI-gestützte Abfrage mit Google Gemini (Vergleichsfahrzeuge) · Preise: Halter, TCS',
     methodology: 'So haben wir gerechnet',
     dataAsOf: 'Datenstand: November 2026',
     notAdvice: 'Keine Kaufberatung.',
@@ -117,7 +208,43 @@ export const translations: Record<Lang, TranslationShape> = {
     tagline: 'Switzerland · Real-world data',
     title: 'Real-world running costs compared',
     subtitle:
-      'Measured figures of a plug-in hybrid against {n} models, based on actual bills.',
+      'Actual figures of the reference Opel plug-in hybrid compared with {n} models.',
+    introGrid: 'Grid CO₂',
+    introFuel: 'Petrol',
+    introPower: 'Electricity',
+    referenceDataNote:
+      "Owner's real measurements over 22'849 km, electricity and petrol use according to the route mix, recorded with the myOpel app. Electricity: meter reading x tariff. Petrol: receipts.",
+    rangeElectric: 'electric (WLTP)',
+    extrasTitle: 'More assumptions (optional)',
+    extrasHint: 'Off by default. Changes this vehicle only.',
+    chargingStops: 'Charging stops',
+    chargingStopsUnit: 'per 1000 km',
+    standingCost: 'Waiting time cost',
+    standingCostUnit: 'CHF per stop (half an hour)',
+    electricShare: 'Share purely electric',
+    electricShareDefault: 'Default',
+    timeCost: 'Time cost (waiting)',
+    timeCostTotal: 'over',
+    energyOnly: 'Energy',
+    inclTime: 'incl. time',
+    timeValueNote: 'Value of time, not energy cost.',
+    reset: 'Reset',
+    customVehicle: 'Your own vehicle',
+    customVehicleHint: 'Enter your own values',
+    customLabel: 'Your own input',
+    customName: 'Name',
+    customNamePlaceholder: 'e.g. My car',
+    customType: 'Powertrain',
+    customKwh: 'Electricity kWh/100 km',
+    customFuel: 'Petrol l/100 km',
+    customBattery: 'Battery kWh',
+    customRange: 'WLTP range km',
+    customCo2: 'CO₂ g/km',
+    optional: 'optional',
+    customIncomplete: 'Please fill in the required fields.',
+    errRange: 'Please enter a value from {min} to {max}.',
+    errRequired: 'Required.',
+    customSource: 'Your own input, stored in this browser only',
     chooseVehicle: 'Choose a vehicle to compare',
     vehicles: 'vehicles',
     allBrands: 'All brands',
@@ -136,7 +263,7 @@ export const translations: Record<Lang, TranslationShape> = {
     gridCo2: 'Grid CO₂',
     typeAll: 'All',
     footerSources:
-      'Sources: owner\'s measurements and bills (reference car) · AI-assisted query with Google Gemini (compared cars) · prices: owner, TCS',
+      'Sources: owner\'s measurements and bills (reference car) · owner\'s calculation sheet (2026) and AI-assisted query with Google Gemini (compared cars) · prices: owner, TCS',
     methodology: 'How we calculated',
     dataAsOf: 'Data as of: November 2026',
     notAdvice: 'Not purchase advice.',

@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { vehicles, REFERENCE_VEHICLE_ID } from '@/data/vehicles'
 import { calculateCost, DEFAULT_SETTINGS } from '@/lib/calculations'
 import { CostResult, Settings, Vehicle } from '@/types'
-import { Lang, translations } from '@/lib/i18n'
+import { BRAND, Lang, translations } from '@/lib/i18n'
+import Wordmark from '@/components/Wordmark'
 import { smoothScrollTo } from '@/lib/motion'
 import { displayDelta } from '@/lib/display'
 import SettingsBar, { LanguageSwitch } from '@/components/SettingsBar'
@@ -13,6 +14,9 @@ import { LargeVehicleCard } from '@/components/VehicleCard'
 import ComparisonDelta, { formatCostDiff } from '@/components/ComparisonDelta'
 import VehicleGrid from '@/components/VehicleGrid'
 import { IconArrowUp, IconCar } from '@/components/Icons'
+import CustomVehicleForm from '@/components/CustomVehicleForm'
+import { calculateExtras, DEFAULT_EXTRAS, Extras } from '@/lib/extras'
+import { CUSTOM_ID, CustomInput, EMPTY_CUSTOM, loadCustom, saveCustom, validateCustom } from '@/lib/custom'
 
 /** Number of vehicles the reference car is compared against (shown in the subtitle). */
 const COMPARED_COUNT = vehicles.filter((v) => !v.isReference).length
@@ -28,11 +32,20 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
   const [lang, setLang] = useState<Lang>('de')   // German by default
+  /** Optional extra assumptions of the compared car; reset on every new selection. */
+  const [extras, setExtras] = useState<Extras>(DEFAULT_EXTRAS)
+
+  // ── Own vehicle ("Eigenes Fahrzeug"): React state + localStorage, never sent anywhere ──
+  const [customInput, setCustomInput] = useState<CustomInput>(EMPTY_CUSTOM)
+  useEffect(() => { setCustomInput(loadCustom()) }, [])
+  const updateCustom = useCallback((next: CustomInput) => { setCustomInput(next); saveCustom(next) }, [])
+  const custom = useMemo(() => validateCustom(customInput), [customInput])
+  const isCustom = selectedId === CUSTOM_ID
 
   const t = translations[lang]
 
   const referenceVehicle = vehicles.find((v) => v.id === REFERENCE_VEHICLE_ID)!
-  const selectedVehicle  = vehicles.find((v) => v.id === selectedId) ?? null
+  const selectedVehicle  = isCustom ? custom.vehicle : vehicles.find((v) => v.id === selectedId) ?? null
 
   const allResults = useMemo(() => {
     const map = new Map<string, CostResult>()
@@ -51,7 +64,20 @@ export default function Home() {
   }, [co2GridGkwh, homePriceCHF, publicPriceCHF, fuelPriceCHF])
 
   const referenceResult = allResults.get(REFERENCE_VEHICLE_ID)!
-  const selectedResult  = selectedId ? allResults.get(selectedId) ?? null : null
+
+  // Compared car: energy via calculateCost (inside calculateExtras) + optional extras.
+  const selectedExtras = useMemo(
+    () => (selectedVehicle ? calculateExtras(selectedVehicle, settings, extras) : null),
+    [selectedVehicle, settings, extras],
+  )
+  const selectedResult = useMemo(() => {
+    if (!selectedExtras) return null
+    // Own vehicle with an entered CO₂ value: show that instead of the computed one.
+    return isCustom && custom.co2Override != null
+      ? { ...selectedExtras.energy, co2TotalGkm: custom.co2Override }
+      : selectedExtras.energy
+  }, [selectedExtras, isCustom, custom.co2Override])
+  const timeCostPer100km = selectedExtras?.timeCostPer100km ?? 0
 
   // Same rounded comparison as the delta band, so badges and numbers always agree
   const referenceCheaper = selectedResult
@@ -67,6 +93,8 @@ export default function Home() {
     scrollPending.current = true
     const v = vehicles.find((x) => x.id === id)
     if (v) setSettings((s) => ({ ...s, chargeRate: defaultChargeRate(v) }))
+    if (id === CUSTOM_ID) setSettings((s) => ({ ...s, chargeRate: 'home' }))
+    setExtras(DEFAULT_EXTRAS)
     setSelectedId(id)
   }, [])
 
@@ -97,6 +125,7 @@ export default function Home() {
   }, [])
 
   const showSummaryBar = pastCompare && !!selectedVehicle && !!selectedResult
+  const selectedName = selectedVehicle ? (isCustom ? selectedVehicle.brand || t.customVehicle : selectedVehicle.model) : ''
   const costDiff = selectedResult ? displayDelta(referenceResult, selectedResult).costDiff : 0
 
   return (
@@ -105,7 +134,7 @@ export default function Home() {
       {/* Header — wordmark + language (always visible) */}
       <header className="bg-surface border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <span className="font-display font-bold text-base tracking-tight text-ink">EV COMPARE</span>
+          <Wordmark />
           <LanguageSwitch lang={lang} onLangChange={setLang} t={t} />
         </div>
       </header>
@@ -117,7 +146,12 @@ export default function Home() {
           {t.title}
         </h1>
         <p className="mt-2 text-[15px] sm:text-base leading-relaxed text-muted-page max-w-2xl">
-          {t.subtitle.replace('{n}', String(COMPARED_COUNT))}
+          {t.subtitle.replace('{n}', String(COMPARED_COUNT))}{' '}
+          <Link href="/methodik" className="text-ink underline underline-offset-2">{t.methodology}.</Link>
+        </p>
+        {/* Current price basis in one line (follows the settings) */}
+        <p className="mt-2 text-sm text-muted-page font-mono tabular-nums">
+          {t.introGrid} {settings.co2GridGkwh} g/kWh · {t.introFuel} CHF {settings.fuelPriceCHF.toFixed(3)}/L · {t.introPower} CHF {settings.homePriceCHF.toFixed(3)}/kWh
         </p>
       </div>
 
@@ -148,7 +182,8 @@ export default function Home() {
           {/* Delta — mobile: band between the cards · tablet: full-width band on top · desktop: middle column */}
           {selectedVehicle && selectedResult ? (
             <div className="order-2 md:order-1 md:col-span-2 lg:col-span-1 lg:order-2 min-w-0">
-              <ComparisonDelta reference={referenceResult} comparison={selectedResult} t={t} />
+              <ComparisonDelta reference={referenceResult} comparison={selectedResult} t={t}
+                               timeCostPer100km={timeCostPer100km} />
             </div>
           ) : (
             <div aria-hidden className="hidden lg:flex lg:order-2 items-center justify-center">
@@ -158,18 +193,24 @@ export default function Home() {
 
           {/* Compared car */}
           <div className="order-3 min-w-0">
-            {selectedVehicle && selectedResult ? (
-              <div key={selectedVehicle.id} className="animate-card-in h-full">
+            {(selectedVehicle && selectedResult && selectedExtras) || isCustom ? (
+              <div key={isCustom ? CUSTOM_ID : selectedVehicle!.id} className="animate-card-in h-full">
                 <LargeVehicleCard
-                  vehicle={selectedVehicle}
+                  // Own vehicle with incomplete input: a placeholder vehicle, no figures yet.
+                  vehicle={selectedVehicle ?? custom.draft}
                   result={selectedResult}
                   t={t}
-                  cheaperBadgeLabel={!referenceCheaper ? t.rivalCheaper : undefined}
+                  cheaperBadgeLabel={selectedResult && !referenceCheaper ? t.rivalCheaper : undefined}
                   cheaperBadgeTone="red"
                   charge={{
                     rate: settings.chargeRate,
                     onChange: (rate) => setSettings((s) => ({ ...s, chargeRate: rate })),
                   }}
+                  extras={selectedVehicle && selectedExtras ? { value: extras, onChange: setExtras, result: selectedExtras } : undefined}
+                  customForm={isCustom
+                    ? <CustomVehicleForm value={customInput} errors={custom.errors} onChange={updateCustom} t={t} />
+                    : undefined}
+                  emptyText={t.customIncomplete}
                 />
               </div>
             ) : (
@@ -205,6 +246,7 @@ export default function Home() {
       {/* Footer */}
       <footer className={`border-t border-border px-4 sm:px-6 py-8 ${showSummaryBar ? 'pb-24 md:pb-8' : ''}`}>
         <div className="max-w-3xl mx-auto text-xs leading-relaxed text-muted-page text-center space-y-2">
+          <p className="font-semibold text-ink">{BRAND.name} · {BRAND.subtitle}</p>
           <p>{t.footerSources}</p>
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <Link href="/methodik" className="underline underline-offset-2 hover:text-ink">{t.methodology}</Link>
@@ -224,7 +266,7 @@ export default function Home() {
                        shadow-[0_8px_24px_-8px_rgba(11,31,58,0.5)]
                        focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
             <span className="text-sm truncate min-w-0">
-              {referenceVehicle.brand} vs {selectedVehicle.model}
+              {referenceVehicle.brand} vs {selectedName}
             </span>
             <span className={`ml-auto inline-flex items-center h-7 px-2.5 rounded-full text-sm font-semibold
                               font-mono tabular-nums whitespace-nowrap

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import { BRAND } from '@/lib/i18n'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -21,9 +22,17 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'EV Compare — Swiss Real-World Fuel & Energy Calculator',
+  title: `${BRAND.name} · ${BRAND.subtitle}`,
   description:
-    'Compare BEV, PHEV and hybrid vehicles by real-world cost and CO₂ per 100 km. Swiss pricing, real-world data.',
+    'Reale Energiekosten und CO₂ pro 100 km: ein gemessener Plug-in-Hybrid im Vergleich mit Elektroautos und Plug-in-Hybriden. Schweizer Preise.',
+  applicationName: BRAND.name,
+  openGraph: {
+    title: `${BRAND.name} · ${BRAND.subtitle}`,
+    description: 'Reale Energiekosten und CO₂ pro 100 km, Schweizer Preise.',
+    siteName: BRAND.name,
+    locale: 'de_CH',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
