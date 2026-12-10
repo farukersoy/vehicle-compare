@@ -1,0 +1,653 @@
+{
+  "_comment": "Pass 1 photo search for vehicles without a photo: Wikipedia lead image (wiki: 'lang:Article') and Commons categories (cats). Used by scripts/find-photo-candidates.mjs. 'gen' (generation, build years) is used in the Symbolbild prompt (scripts/generate-symbolbild.mjs).",
+  "volkswagen-xl1": {
+    "wiki": [
+      "en:Volkswagen XL1",
+      "de:VW XL1"
+    ],
+    "cats": [
+      "Volkswagen XL1"
+    ]
+  },
+  "mitsubishi-i-miev-citroen-c-zero-peugeot-ion": {
+    "wiki": [
+      "en:Mitsubishi i-MiEV",
+      "de:Mitsubishi i-MiEV"
+    ],
+    "cats": [
+      "Mitsubishi i-MiEV",
+      "Citroën C-Zero",
+      "Peugeot iOn"
+    ]
+  },
+  "volkswagen-e-up-323-kwh": {
+    "wiki": [
+      "en:Volkswagen e-Up!",
+      "de:VW e-up!"
+    ],
+    "cats": [
+      "Volkswagen e-Up!",
+      "Volkswagen e-up!"
+    ]
+  },
+  "skoda-citigo-e-iv-seat-mii-electric": {
+    "wiki": [
+      "en:Škoda Citigo",
+      "de:Škoda Citigo"
+    ],
+    "cats": [
+      "Škoda Citigo e iV",
+      "Škoda CITIGOe iV",
+      "SEAT Mii electric"
+    ]
+  },
+  "hyundai-ioniq-elektro-28-383-kwh": {
+    "wiki": [
+      "en:Hyundai Ioniq",
+      "de:Hyundai Ioniq"
+    ],
+    "cats": [
+      "Hyundai Ioniq Electric",
+      "Hyundai IONIQ Electric",
+      "Hyundai Ioniq (AE) Electric"
+    ]
+  },
+  "smart-eq-fortwo-176-kwh": {
+    "wiki": [
+      "en:Smart Fortwo",
+      "de:Smart Fortwo"
+    ],
+    "cats": [
+      "Smart EQ fortwo",
+      "Smart fortwo electric drive (C453)",
+      "Smart Fortwo (C453)"
+    ],
+    "gen": "C453, 2020–2024"
+  },
+  "mercedes-benz-cla-250-eq-technology-85-kwh-2025": {
+    "wiki": [
+      "en:Mercedes-Benz CLA (C178)",
+      "de:Mercedes-Benz C 178"
+    ],
+    "cats": [
+      "Mercedes-Benz C178",
+      "Mercedes-Benz CLA (C178)"
+    ],
+    "gen": "C178, ab 2025"
+  },
+  "bmw-i3-120-ah-422-kwh": {
+    "wiki": [
+      "en:BMW i3",
+      "de:BMW i3"
+    ],
+    "cats": [
+      "BMW i3",
+      "BMW i3 (I01)",
+      "BMW i3 facelift"
+    ]
+  },
+  "volkswagen-e-golf-358-kwh": {
+    "wiki": [
+      "en:Volkswagen e-Golf",
+      "de:VW e-Golf"
+    ],
+    "cats": [
+      "Volkswagen e-Golf",
+      "Volkswagen e-Golf (VII)"
+    ]
+  },
+  "tesla-model-3-standard-range-rwd-60-kwh": {
+    "wiki": [
+      "en:Tesla Model 3",
+      "de:Tesla Model 3"
+    ],
+    "cats": [
+      "Tesla Model 3",
+      "Tesla Model 3 (2023)",
+      "Tesla Model 3 Highland"
+    ]
+  },
+  "renault-zoe-ze-50-r135": {
+    "wiki": [
+      "en:Renault Zoe",
+      "de:Renault Zoe"
+    ],
+    "cats": [
+      "Renault Zoe (2019)",
+      "Renault ZOE ZE50",
+      "Renault Zoe facelift"
+    ]
+  },
+  "mg-mg4-electric-standard-comfort-51-64-kwh": {
+    "wiki": [
+      "en:MG4 EV",
+      "de:MG4 Electric"
+    ],
+    "cats": [
+      "MG4",
+      "MG4 Electric",
+      "MG Mulan"
+    ]
+  },
+  "gwm-03-funky-cat-63-kwh": {
+    "wiki": [
+      "en:Ora Good Cat",
+      "de:Ora Good Cat"
+    ],
+    "cats": [
+      "ORA Funky Cat",
+      "Ora Good Cat",
+      "GWM ORA 03"
+    ]
+  },
+  "mg-mg5-electric-long-range-611-kwh": {
+    "wiki": [
+      "en:MG5 EV",
+      "de:MG5 Electric"
+    ],
+    "cats": [
+      "MG5 Electric",
+      "MG 5 EV",
+      "MG5 EV"
+    ]
+  },
+  "byd-seal-design-rwd-825-kwh": {
+    "wiki": [
+      "en:BYD Seal",
+      "de:BYD Seal"
+    ],
+    "cats": [
+      "BYD Seal"
+    ]
+  },
+  "smart-1-pro-premium": {
+    "wiki": [
+      "en:Smart #1",
+      "de:Smart #1"
+    ],
+    "cats": [
+      "Smart #1",
+      "Smart 1"
+    ],
+    "gen": "HX11, ab 2022"
+  },
+  "volkswagen-golf-15-ehybrid-gte-viii-facelift-2025": {
+    "wiki": [
+      "en:Volkswagen Golf Mk8",
+      "de:VW Golf VIII"
+    ],
+    "cats": [
+      "Volkswagen Golf VIII facelift",
+      "Volkswagen Golf GTE (VIII)",
+      "Volkswagen Golf VIII eHybrid"
+    ],
+    "gen": "Golf VIII Facelift, ab 2024"
+  },
+  "toyota-prius-iii-plug-in-hybrid-2012-gen-1": {
+    "wiki": [
+      "en:Toyota Prius Plug-in Hybrid",
+      "de:Toyota Prius Plug-in Hybrid"
+    ],
+    "cats": [
+      "Toyota Prius Plug-in Hybrid (ZVW35)",
+      "Toyota Prius PHV (ZVW35)",
+      "Toyota Prius Plug-in Hybrid"
+    ],
+    "gen": "ZVW35, 2012–2016"
+  },
+  "audi-a3-sportback-40-tfsi-e-8y-facelift-2025": {
+    "wiki": [
+      "en:Audi A3",
+      "de:Audi A3 8Y"
+    ],
+    "cats": [
+      "Audi A3 Sportback (8Y) facelift",
+      "Audi A3 8Y Sportback facelift",
+      "Audi A3 Sportback 8Y"
+    ],
+    "gen": "8Y Facelift, ab 2024"
+  },
+  "volvo-c40-ec40-recharge-single-motor-82-kwh": {
+    "wiki": [
+      "en:Volvo C40",
+      "de:Volvo C40"
+    ],
+    "cats": [
+      "Volvo C40",
+      "Volvo C40 Recharge",
+      "Volvo EC40"
+    ]
+  },
+  "kia-niro-16-gdi-plug-in-hybrid": {
+    "wiki": [
+      "en:Kia Niro",
+      "de:Kia Niro"
+    ],
+    "cats": [
+      "Kia Niro PHEV",
+      "Kia Niro Plug-in Hybrid",
+      "Kia Niro (DE)"
+    ]
+  },
+  "skoda-superb-combi-15-tsi-iv-gen-4-2025": {
+    "wiki": [
+      "en:Škoda Superb",
+      "de:Škoda Superb IV"
+    ],
+    "cats": [
+      "Škoda Superb IV Combi",
+      "Škoda Superb IV",
+      "Škoda Superb (2023)"
+    ]
+  },
+  "fisker-ocean-extreme-113-kwh": {
+    "wiki": [
+      "en:Fisker Ocean",
+      "de:Fisker Ocean"
+    ],
+    "cats": [
+      "Fisker Ocean"
+    ]
+  },
+  "mercedes-benz-cla-250-e-coupe": {
+    "wiki": [
+      "en:Mercedes-Benz CLA (C118)",
+      "de:Mercedes-Benz C 118"
+    ],
+    "cats": [
+      "Mercedes-Benz C118",
+      "Mercedes-Benz CLA (C118)"
+    ]
+  },
+  "opel-ampera-chevrolet-volt-gen-1": {
+    "wiki": [
+      "en:Chevrolet Volt (first generation)",
+      "de:Opel Ampera"
+    ],
+    "cats": [
+      "Opel Ampera",
+      "Chevrolet Volt (first generation)",
+      "Chevrolet Volt"
+    ]
+  },
+  "mercedes-benz-a-250-e-w177": {
+    "wiki": [
+      "en:Mercedes-Benz A-Class (W177)",
+      "de:Mercedes-Benz Baureihe 177"
+    ],
+    "cats": [
+      "Mercedes-Benz W177",
+      "Mercedes-Benz A 250 e"
+    ]
+  },
+  "bmw-i3-rex-range-extender": {
+    "wiki": [
+      "en:BMW i3",
+      "de:BMW i3"
+    ],
+    "cats": [
+      "BMW i3 REx",
+      "BMW i3",
+      "BMW i3 (I01)"
+    ]
+  },
+  "kia-ceed-sportswagon-xceed-16-gdi-phev": {
+    "wiki": [
+      "en:Kia XCeed",
+      "de:Kia XCeed"
+    ],
+    "cats": [
+      "Kia XCeed",
+      "Kia Ceed Sportswagon (CD)",
+      "Kia XCeed Plug-in Hybrid"
+    ]
+  },
+  "volkswagen-golf-14-ehybrid-gte-viii": {
+    "wiki": [
+      "en:Volkswagen Golf Mk8",
+      "de:VW Golf VIII"
+    ],
+    "cats": [
+      "Volkswagen Golf GTE (VIII)",
+      "Volkswagen Golf VIII eHybrid",
+      "Volkswagen Golf VIII"
+    ]
+  },
+  "mercedes-benz-c-300-e-w206": {
+    "wiki": [
+      "en:Mercedes-Benz C-Class (W206)",
+      "de:Mercedes-Benz Baureihe 206"
+    ],
+    "cats": [
+      "Mercedes-Benz W206",
+      "Mercedes-Benz C-Class (W206)"
+    ]
+  },
+  "audi-a3-sportback-40-tfsi-e-8y": {
+    "wiki": [
+      "en:Audi A3",
+      "de:Audi A3 8Y"
+    ],
+    "cats": [
+      "Audi A3 Sportback (8Y)",
+      "Audi A3 Sportback 8Y",
+      "Audi A3 Sportback 40 TFSI e"
+    ]
+  },
+  "mercedes-benz-eqc-400-4matic-n293": {
+    "wiki": [
+      "en:Mercedes-Benz EQC",
+      "de:Mercedes-Benz EQC"
+    ],
+    "cats": [
+      "Mercedes-Benz EQC",
+      "Mercedes-Benz N293",
+      "Mercedes-Benz EQC 400"
+    ]
+  },
+  "byd-tang-ev-awd-864-kwh": {
+    "wiki": [
+      "en:BYD Tang",
+      "de:BYD Tang"
+    ],
+    "cats": [
+      "BYD Tang (second generation)",
+      "BYD Tang EV",
+      "BYD Tang"
+    ],
+    "gen": "2. Generation, ab 2018"
+  },
+  "bmw-225xe-active-tourer-u06": {
+    "wiki": [
+      "en:BMW 2 Series Active Tourer",
+      "de:BMW U06"
+    ],
+    "cats": [
+      "BMW U06",
+      "BMW 2 Series Active Tourer (U06)"
+    ]
+  },
+  "peugeot-308-hybrid-180-225": {
+    "wiki": [
+      "en:Peugeot 308",
+      "de:Peugeot 308 III"
+    ],
+    "cats": [
+      "Peugeot 308 III",
+      "Peugeot 308 (2021)",
+      "Peugeot 308 Hybrid"
+    ]
+  },
+  "volkswagen-golf-gte-vii-gen-1": {
+    "wiki": [
+      "en:Volkswagen Golf Mk7",
+      "de:VW Golf VII"
+    ],
+    "cats": [
+      "Volkswagen Golf GTE (VII)",
+      "Volkswagen Golf VII GTE",
+      "Volkswagen Golf GTE"
+    ]
+  },
+  "audi-a3-sportback-e-tron-8v-gen-1": {
+    "wiki": [
+      "en:Audi A3 Sportback e-tron",
+      "de:Audi A3 8V"
+    ],
+    "cats": [
+      "Audi A3 Sportback e-tron",
+      "Audi A3 e-tron"
+    ]
+  },
+  "mercedes-benz-e-300-e-w214": {
+    "wiki": [
+      "en:Mercedes-Benz E-Class (W214)",
+      "de:Mercedes-Benz Baureihe 214"
+    ],
+    "cats": [
+      "Mercedes-Benz W214",
+      "Mercedes-Benz E-Class (W214)"
+    ]
+  },
+  "audi-e-tron-55-q8-e-tron-55-quattro": {
+    "wiki": [
+      "en:Audi Q8 e-tron",
+      "de:Audi Q8 e-tron"
+    ],
+    "cats": [
+      "Audi e-tron (GE)",
+      "Audi Q8 e-tron",
+      "Audi e-tron 55 quattro"
+    ]
+  },
+  "mazda-mx-30-e-skyactiv-r-ev": {
+    "wiki": [
+      "en:Mazda MX-30",
+      "de:Mazda MX-30"
+    ],
+    "cats": [
+      "Mazda MX-30 R-EV",
+      "Mazda MX-30 e-Skyactiv R-EV",
+      "Mazda MX-30"
+    ]
+  },
+  "bmw-330e-limousine-g20": {
+    "wiki": [
+      "en:BMW 3 Series (G20)",
+      "de:BMW G20"
+    ],
+    "cats": [
+      "BMW G20",
+      "BMW 330e (G20)",
+      "BMW G20 330e"
+    ]
+  },
+  "bmw-530e-limousine-g60": {
+    "wiki": [
+      "en:BMW 5 Series (G60)",
+      "de:BMW G60"
+    ],
+    "cats": [
+      "BMW G60",
+      "BMW 5 Series (G60)"
+    ]
+  },
+  "ds-9-e-tense-250-360-4x4": {
+    "wiki": [
+      "en:DS 9",
+      "de:DS 9"
+    ],
+    "cats": [
+      "DS 9",
+      "DS 9 E-Tense"
+    ]
+  },
+  "lynk-co-01-phev": {
+    "wiki": [
+      "en:Lynk & Co 01",
+      "de:Lynk & Co 01"
+    ],
+    "cats": [
+      "Lynk & Co 01"
+    ]
+  },
+  "bmw-x3-30e-xdrive-g45-2025": {
+    "wiki": [
+      "en:BMW X3 (G45)",
+      "de:BMW G45"
+    ],
+    "cats": [
+      "BMW G45",
+      "BMW X3 (G45)"
+    ]
+  },
+  "mercedes-benz-eqv-300-lang-90-kwh": {
+    "wiki": [
+      "en:Mercedes-Benz EQV",
+      "de:Mercedes-Benz EQV"
+    ],
+    "cats": [
+      "Mercedes-Benz EQV"
+    ],
+    "gen": "V447 Facelift, 2020–2024"
+  },
+  "bmw-225xe-active-tourer-f45-gen-1": {
+    "wiki": [
+      "en:BMW 2 Series Active Tourer",
+      "de:BMW F45"
+    ],
+    "cats": [
+      "BMW F45",
+      "BMW 225xe",
+      "BMW 2 Series Active Tourer (F45)"
+    ]
+  },
+  "mercedes-benz-c-350-e-w205-gen-1": {
+    "wiki": [
+      "en:Mercedes-Benz C-Class (W205)",
+      "de:Mercedes-Benz Baureihe 205"
+    ],
+    "cats": [
+      "Mercedes-Benz W205",
+      "Mercedes-Benz C 350 e"
+    ]
+  },
+  "audi-a6-50-tfsi-e-quattro-c8": {
+    "wiki": [
+      "en:Audi A6 (C8)",
+      "de:Audi A6 C8"
+    ],
+    "cats": [
+      "Audi A6 C8",
+      "Audi A6 (C8)",
+      "Audi A6 50 TFSI e"
+    ]
+  },
+  "hyundai-santa-fe-16-t-gdi-phev-4wd": {
+    "wiki": [
+      "en:Hyundai Santa Fe",
+      "de:Hyundai Santa Fe"
+    ],
+    "cats": [
+      "Hyundai Santa Fe (MX5)",
+      "Hyundai Santa Fe (TM) facelift",
+      "Hyundai Santa Fe Plug-in Hybrid"
+    ]
+  },
+  "mercedes-benz-gle-400-e-4matic-v167": {
+    "wiki": [
+      "en:Mercedes-Benz GLE (V167)",
+      "de:Mercedes-Benz V 167"
+    ],
+    "cats": [
+      "Mercedes-Benz V167",
+      "Mercedes-Benz GLE (V167)"
+    ]
+  },
+  "bmw-750e-xdrive-g70": {
+    "wiki": [
+      "en:BMW 7 Series (G70)",
+      "de:BMW G70"
+    ],
+    "cats": [
+      "BMW G70",
+      "BMW 7 Series (G70)"
+    ]
+  },
+  "mercedes-benz-s-580-e-w223": {
+    "wiki": [
+      "en:Mercedes-Benz S-Class (W223)",
+      "de:Mercedes-Benz Baureihe 223"
+    ],
+    "cats": [
+      "Mercedes-Benz W223",
+      "Mercedes-Benz S-Class (W223)"
+    ]
+  },
+  "volvo-xc90-recharge-t8-awd": {
+    "wiki": [
+      "en:Volvo XC90",
+      "de:Volvo XC90 II"
+    ],
+    "cats": [
+      "Volvo XC90 (2014)",
+      "Volvo XC90 II",
+      "Volvo XC90 T8"
+    ]
+  },
+  "mitsubishi-outlander-phev-2013-2021-gen-1": {
+    "wiki": [
+      "en:Mitsubishi Outlander (third generation)",
+      "de:Mitsubishi Outlander III"
+    ],
+    "cats": [
+      "Mitsubishi Outlander PHEV",
+      "Mitsubishi Outlander III",
+      "Mitsubishi Outlander (third generation)"
+    ],
+    "gen": "3. Generation, 2013–2021"
+  },
+  "ferrari-296-gtb-gts": {
+    "wiki": [
+      "en:Ferrari 296",
+      "de:Ferrari 296"
+    ],
+    "cats": [
+      "Ferrari 296 GTB",
+      "Ferrari 296 GTS"
+    ]
+  },
+  "land-rover-defender-110-p400e": {
+    "wiki": [
+      "en:Land Rover Defender (L663)",
+      "de:Land Rover Defender (L663)"
+    ],
+    "cats": [
+      "Land Rover Defender (L663)",
+      "Land Rover Defender 110 (L663)"
+    ]
+  },
+  "jeep-wrangler-unlimited-4xe": {
+    "wiki": [
+      "en:Jeep Wrangler (JL)",
+      "de:Jeep Wrangler JL"
+    ],
+    "cats": [
+      "Jeep Wrangler (JL)",
+      "Jeep Wrangler Unlimited (JL)",
+      "Jeep Wrangler 4xe"
+    ]
+  },
+  "ferrari-sf90-stradale-spider": {
+    "wiki": [
+      "en:Ferrari SF90 Stradale",
+      "de:Ferrari SF90 Stradale"
+    ],
+    "cats": [
+      "Ferrari SF90 Stradale",
+      "Ferrari SF90 Spider"
+    ]
+  },
+  "byd-seal-u-dm-i-boost-design": {
+    "wiki": [
+      "en:BYD Song Plus",
+      "de:BYD Seal U"
+    ],
+    "cats": [
+      "BYD Seal U DM-i",
+      "BYD Seal U",
+      "BYD Song Plus DM-i"
+    ]
+  },
+  "tesla-roadster-2008-gen-1": {
+    "wiki": [
+      "en:Tesla Roadster (first generation)",
+      "de:Tesla Roadster"
+    ],
+    "cats": [
+      "Tesla Roadster (2008)",
+      "Tesla Roadster",
+      "Tesla Roadster 2.5"
+    ]
+  }
+}

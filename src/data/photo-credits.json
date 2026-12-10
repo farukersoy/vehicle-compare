@@ -14,12 +14,48 @@
     "author": "Google Gemini (KI-generiert)"
   },
   {
+    "vehicleId": "audi-a3-sportback-40-tfsi-e-8y",
+    "fileTitle": "File:Audi A3 Sportback 35 TFSI (8Y) – f 02042021.jpg",
+    "author": "© M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Audi_A3_Sportback_35_TFSI_(8Y)_%E2%80%93_f_02042021.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "audi-a3-sportback-e-tron-8v-gen-1",
+    "fileTitle": "File:Audi A3 8V 1.4 TFSI Ambiente Misanorot.JPG",
+    "author": "Thomas doerfer",
+    "licenseName": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Audi_A3_8V_1.4_TFSI_Ambiente_Misanorot.JPG",
+    "modified": true
+  },
+  {
+    "vehicleId": "audi-a6-50-tfsi-e-quattro-c8",
+    "fileTitle": "File:2018 Audi A6 TDi Quattro Front.jpg",
+    "author": "Vauxford",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Audi_A6_TDi_Quattro_Front.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "audi-a8-60-tfsi-e-quattro-d5",
     "fileTitle": "File:2018 Audi A8 55 TFSi Quattro Front.jpg",
     "author": "Vauxford",
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Audi_A8_55_TFSi_Quattro_Front.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "audi-e-tron-55-q8-e-tron-55-quattro",
+    "fileTitle": "File:2020 Audi e-Tron Sport 50 Quattro.jpg",
+    "author": "Vauxford",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Audi_e-Tron_Sport_50_Quattro.jpg",
     "modified": true
   },
   {
@@ -92,6 +128,69 @@
     "modified": true
   },
   {
+    "vehicleId": "bmw-225xe-active-tourer-f45-gen-1",
+    "fileTitle": "File:BMW 218i Active Tourer Advantage (F45) – Frontansicht, 15. März 2015, Düsseldorf.jpg",
+    "author": "M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_218i_Active_Tourer_Advantage_(F45)_%E2%80%93_Frontansicht,_15._M%C3%A4rz_2015,_D%C3%BCsseldorf.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "bmw-225xe-active-tourer-u06",
+    "fileTitle": "File:BMW U06 218i 1X7A1832.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_U06_218i_1X7A1832.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "bmw-330e-limousine-g20",
+    "fileTitle": "File:2020 BMW 330i xDrive in Mineral White, Front Right, 07-19-2022.jpg",
+    "author": "Elise240SX",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_BMW_330i_xDrive_in_Mineral_White,_Front_Right,_07-19-2022.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "bmw-530e-limousine-g60",
+    "fileTitle": "File:BMW G60 520i 1X7A2443.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G60_520i_1X7A2443.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "bmw-750e-xdrive-g70",
+    "fileTitle": "File:BMW 7-Series (G70) 750e 1X7A1893.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_7-Series_(G70)_750e_1X7A1893.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "bmw-i3-120-ah-422-kwh",
+    "fileTitle": "File:Moscow, BMW I01, Aug 2025 01.jpg",
+    "author": "Retired electrician",
+    "licenseName": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_BMW_I01,_Aug_2025_01.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "bmw-i3-rex-range-extender",
+    "fileTitle": "File:Moscow, BMW I01, Aug 2025 02.jpg",
+    "author": "Retired electrician",
+    "licenseName": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_BMW_I01,_Aug_2025_02.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "bmw-i4-edrive40",
     "type": "ai-generated",
     "author": "Google Gemini (KI-generiert)"
@@ -147,6 +246,15 @@
     "modified": true
   },
   {
+    "vehicleId": "bmw-x3-30e-xdrive-g45-2025",
+    "fileTitle": "File:BMW G45 20 DSC 7119.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G45_20_DSC_7119.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "bmw-x3-xdrive30e",
     "type": "ai-generated",
     "author": "Google Gemini (KI-generiert)"
@@ -188,12 +296,21 @@
     "modified": true
   },
   {
+    "vehicleId": "byd-seal-design-rwd-825-kwh",
+    "fileTitle": "File:2022 BYD Seal.jpg",
+    "author": "User 3204",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_BYD_Seal.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "byd-seal-u-dm-i-boost-design",
-    "fileTitle": "File:BYD Seal U DM-i GIMS 2024 1X7A2177.jpg",
+    "fileTitle": "File:BYD Seal U DM-i GIMS 2024 1X7A2192.jpg",
     "author": "Alexander-93",
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_GIMS_2024_1X7A2177.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_GIMS_2024_1X7A2192.jpg",
     "modified": true
   },
   {
@@ -318,6 +435,33 @@
     "modified": true
   },
   {
+    "vehicleId": "ds-9-e-tense-250-360-4x4",
+    "fileTitle": "File:2022 DS 9 Rivoli Plus E-Tense PHEV - 1598cc 1.6 (225PS) Petrol Hybrid - Black - 05-2023, Front.jpg",
+    "author": "Harvey Bold",
+    "licenseName": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_DS_9_Rivoli_Plus_E-Tense_PHEV_-_1598cc_1.6_(225PS)_Petrol_Hybrid_-_Black_-_05-2023,_Front.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "ferrari-296-gtb-gts",
+    "fileTitle": "File:Ferrari 296 GTB 1X7A6377.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferrari_296_GTB_1X7A6377.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "ferrari-sf90-stradale-spider",
+    "fileTitle": "File:2022 Ferrari SF90 Stradale, red - front left.jpg",
+    "author": "Mr.choppers",
+    "licenseName": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Ferrari_SF90_Stradale,_red_-_front_left.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "fiat-500e-42-kwh",
     "type": "ai-generated",
     "author": "Google Gemini (KI-generiert)"
@@ -326,6 +470,15 @@
     "vehicleId": "fiat-600e",
     "type": "ai-generated",
     "author": "Google Gemini (KI-generiert)"
+  },
+  {
+    "vehicleId": "fisker-ocean-extreme-113-kwh",
+    "fileTitle": "File:Fisker Ocean Motorworld Munich 1X7A0079.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fisker_Ocean_Motorworld_Munich_1X7A0079.jpg",
+    "modified": true
   },
   {
     "vehicleId": "ford-c-max-energi",
@@ -380,6 +533,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_Mach-E_Leonberg_2022_1X7A0434.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "gwm-03-funky-cat-63-kwh",
+    "fileTitle": "File:ORA Funky Cat 1X7A7359.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ORA_Funky_Cat_1X7A7359.jpg",
     "modified": true
   },
   {
@@ -446,6 +608,15 @@
     "modified": true
   },
   {
+    "vehicleId": "hyundai-ioniq-elektro-28-383-kwh",
+    "fileTitle": "File:2020 Hyundai Ioniq Premium SE EV facelift Front.jpg",
+    "author": "Vauxford",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Hyundai_Ioniq_Premium_SE_EV_facelift_Front.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "hyundai-ioniq-plug-in-hybrid",
     "fileTitle": "File:2022 Hyundai Ioniq Plug-In Hybrid, Front Right, 10-17-2021.jpg",
     "author": "Elise240SX",
@@ -505,6 +676,24 @@
     "modified": true
   },
   {
+    "vehicleId": "jeep-wrangler-unlimited-4xe",
+    "fileTitle": "File:Jeep Wrangler Unlimited (JL) PHEV IMG 5808.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Unlimited_(JL)_PHEV_IMG_5808.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "kia-ceed-sportswagon-xceed-16-gdi-phev",
+    "fileTitle": "File:Kia XCeed (2022) 1X7A6476.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kia_XCeed_(2022)_1X7A6476.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "kia-e-soul-64-kwh",
     "fileTitle": "File:Kia e-Soul Genf 2019 1Y7A5226.jpg",
     "author": "Alexander Migl",
@@ -541,6 +730,15 @@
     "modified": true
   },
   {
+    "vehicleId": "kia-niro-16-gdi-plug-in-hybrid",
+    "fileTitle": "File:Kia Niro (SG2) PHEV Leonberg 2022 1X7A0474.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kia_Niro_(SG2)_PHEV_Leonberg_2022_1X7A0474.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "kia-niro-ev",
     "type": "ai-generated",
     "author": "Google Gemini (KI-generiert)"
@@ -570,6 +768,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_8521.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "land-rover-defender-110-p400e",
+    "fileTitle": "File:Land Rover Defender 110 D40 SE L663 Pangea Green (1) (cropped).jpg",
+    "author": "Damian B Oh",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Land_Rover_Defender_110_D40_SE_L663_Pangea_Green_(1)_(cropped).jpg",
     "modified": true
   },
   {
@@ -636,6 +843,15 @@
     "modified": true
   },
   {
+    "vehicleId": "lynk-co-01-phev",
+    "fileTitle": "File:2018 Lynk & Co 01, front 8.4.18.jpg",
+    "author": "Kevauto",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Lynk_%26_Co_01,_front_8.4.18.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "mazda-cx-60-e-skyactiv-phev",
     "fileTitle": "File:Mazda CX-60 PHEV Leonberg 2022 1X7A0442.jpg",
     "author": "Alexander Migl",
@@ -654,12 +870,75 @@
     "modified": true
   },
   {
+    "vehicleId": "mazda-mx-30-e-skyactiv-r-ev",
+    "fileTitle": "File:2021 Mazda MX-30 Front.jpg",
+    "author": "Vauxford",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Mazda_MX-30_Front.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "mclaren-artura-coupe-spider",
     "fileTitle": "File:2023 McLaren Artura, front 10.27.23.jpg",
     "author": "Kevauto",
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_McLaren_Artura,_front_10.27.23.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-a-250-e-w177",
+    "fileTitle": "File:Mercedes-Benz A 180 Progressive (W 177) – f 16032019.jpg",
+    "author": "© M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_180_Progressive_(W_177)_%E2%80%93_f_16032019.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-c-300-e-w206",
+    "fileTitle": "File:Mercedes-Benz W206 IMG 5796.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W206_IMG_5796.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-c-350-e-w205-gen-1",
+    "fileTitle": "File:Mercedes-Benz C 200 Avantgarde (W 205) – Frontansicht, 26. April 2014, Düsseldorf.jpg",
+    "author": "M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C_200_Avantgarde_(W_205)_%E2%80%93_Frontansicht,_26._April_2014,_D%C3%BCsseldorf.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-cla-250-e-coupe",
+    "fileTitle": "File:2020 Mercedes-Benz CLA 250e AMG Line Premium 1.3 Front.jpg",
+    "author": "Vauxford",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_CLA_250e_AMG_Line_Premium_1.3_Front.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-e-300-e-w214",
+    "fileTitle": "File:Mercedes-Benz W214 1X7A1841.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_1X7A1841.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-eqc-400-4matic-n293",
+    "fileTitle": "File:Mercedes-Benz EQC 400 4MATIC AMG Line (N 293) – f 02042021.jpg",
+    "author": "© M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQC_400_4MATIC_AMG_Line_(N_293)_%E2%80%93_f_02042021.jpg",
     "modified": true
   },
   {
@@ -678,6 +957,24 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQS_450%2B._IAA_2021,_Munich_(IAA10172).jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-gle-400-e-4matic-v167",
+    "fileTitle": "File:2023 Mercedes-Benz W167 IMG 8832.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_W167_IMG_8832.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mercedes-benz-s-580-e-w223",
+    "fileTitle": "File:Mercedes-Benz W223 IMG 3951.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W223_IMG_3951.jpg",
     "modified": true
   },
   {
@@ -705,6 +1002,24 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:MG_EHS_1X7A0402.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mg-mg4-electric-standard-comfort-51-64-kwh",
+    "fileTitle": "File:MG4 Electric – f 21042025.jpg",
+    "author": "© M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MG4_Electric_%E2%80%93_f_21042025.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "mg-mg5-electric-long-range-611-kwh",
+    "fileTitle": "File:MG 5 EV (EP22) FL 1X7A0193.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MG_5_EV_(EP22)_FL_1X7A0193.jpg",
     "modified": true
   },
   {
@@ -762,6 +1077,15 @@
     "modified": true
   },
   {
+    "vehicleId": "mitsubishi-i-miev-citroen-c-zero-peugeot-ion",
+    "fileTitle": "File:2010 Mitsubishi i-MiEV (GA MY10) hatchback (2015-11-11) 01.jpg",
+    "author": "OSX",
+    "licenseName": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Mitsubishi_i-MiEV_(GA_MY10)_hatchback_(2015-11-11)_01.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "mitsubishi-outlander-phev-4wd",
     "fileTitle": "File:2022 Mitsubishi Outlander PHEV P 4WD 2.4 5LA-GN0W (20220904).jpg",
     "author": "オーバードライブ83",
@@ -804,6 +1128,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Leaf_ZE1_EV_in_Magnetic_Blue,_front_right.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "opel-ampera-chevrolet-volt-gen-1",
+    "fileTitle": "File:Opel Ampera ePionier Edition – Frontansicht, 9. Juli 2012, Heiligenhaus.jpg",
+    "author": "M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Opel_Ampera_ePionier_Edition_%E2%80%93_Frontansicht,_9._Juli_2012,_Heiligenhaus.jpg",
     "modified": true
   },
   {
@@ -858,6 +1191,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_3008_C_IMG_9387.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "peugeot-308-hybrid-180-225",
+    "fileTitle": "File:2021 Peugeot 308 1.2 PureTech 130 front.jpg",
+    "author": "Rutger van der Maar",
+    "licenseName": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Peugeot_308_1.2_PureTech_130_front.jpg",
     "modified": true
   },
   {
@@ -1050,6 +1392,15 @@
     "modified": true
   },
   {
+    "vehicleId": "renault-zoe-ze-50-r135",
+    "fileTitle": "File:Renault Zoe R110 Z.E. 50 Experience (Facelift) – f 22112020.jpg",
+    "author": "© M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renault_Zoe_R110_Z.E._50_Experience_(Facelift)_%E2%80%93_f_22112020.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "seat-leon-14-e-hybrid",
     "fileTitle": "File:SEAT Leon Mk4 1X7A5844.jpg",
     "author": "Alexander Migl",
@@ -1065,6 +1416,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:SEAT_Tarraco_PHEV_FR_Auto_Zuerich_2023_1X7A1347.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "skoda-citigo-e-iv-seat-mii-electric",
+    "fileTitle": "File:Škoda Citigo-e iV 1X7A7291.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Citigo-e_iV_1X7A7291.jpg",
     "modified": true
   },
   {
@@ -1104,6 +1464,15 @@
     "modified": true
   },
   {
+    "vehicleId": "skoda-superb-combi-15-tsi-iv-gen-4-2025",
+    "fileTitle": "File:Škoda Superb IV Combi Automesse Ludwigsburg 2024 IMG 1400.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Superb_IV_Combi_Automesse_Ludwigsburg_2024_IMG_1400.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "skoda-superb-iv-combi-3v",
     "fileTitle": "File:Škoda Superb IV Combi Leonberg 2024 IMG 0845.jpg",
     "author": "Alexander-93",
@@ -1137,6 +1506,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Long_Range_AWD.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "tesla-model-3-standard-range-rwd-60-kwh",
+    "fileTitle": "File:Tesla Model 3 (2023) Autofrühling Ulm IMG 9282.jpg",
+    "author": "Alexander-93",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_Autofr%C3%BChling_Ulm_IMG_9282.jpg",
     "modified": true
   },
   {
@@ -1177,11 +1555,11 @@
   },
   {
     "vehicleId": "tesla-roadster-2008-gen-1",
-    "fileTitle": "File:Blue Tesla Roadster front.JPG",
-    "author": "BrokenSphere",
-    "licenseName": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Tesla_Roadster_front.JPG",
+    "fileTitle": "File:特斯拉Roadster HK.jpg",
+    "author": "X120412",
+    "licenseName": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%89%B9%E6%96%AF%E6%8B%89Roadster_HK.jpg",
     "modified": true
   },
   {
@@ -1218,6 +1596,42 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volkswagen_Arteon_Shooting_Brake_1X7A0215.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "volkswagen-e-golf-358-kwh",
+    "fileTitle": "File:2018 Volkswagen e-Golf Comfortline in Tungsten Silver Metallic, front left, 2022-06-13.jpg",
+    "author": "Elise240SX",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_e-Golf_Comfortline_in_Tungsten_Silver_Metallic,_front_left,_2022-06-13.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "volkswagen-e-up-323-kwh",
+    "fileTitle": "File:2023 Volkswagen e-Up - 36kWh (82PS) Electric - Deep Black - 03-2024, Front.jpg",
+    "author": "Harvey Bold",
+    "licenseName": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_e-Up_-_36kWh_(82PS)_Electric_-_Deep_Black_-_03-2024,_Front.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "volkswagen-golf-14-ehybrid-gte-viii",
+    "fileTitle": "File:VW Golf GTE (VIII) – f 02012021.jpg",
+    "author": "© M 93",
+    "licenseName": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:VW_Golf_GTE_(VIII)_%E2%80%93_f_02012021.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "volkswagen-golf-gte-vii-gen-1",
+    "fileTitle": "File:Volkswagen Golf GTE (C6 WKO) - 7 June 2026.jpg",
+    "author": "Aethonatic",
+    "licenseName": "CC0 1.0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_GTE_(C6_WKO)_-_7_June_2026.jpg",
     "modified": true
   },
   {
@@ -1320,6 +1734,24 @@
     "modified": true
   },
   {
+    "vehicleId": "volkswagen-xl1",
+    "fileTitle": "File:2015 Volkswagen XL1 Front.jpg",
+    "author": "Vauxford",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Volkswagen_XL1_Front.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "volvo-c40-ec40-recharge-single-motor-82-kwh",
+    "fileTitle": "File:Volvo C40 DSC 7985.jpg",
+    "author": "Alexander Migl",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volvo_C40_DSC_7985.jpg",
+    "modified": true
+  },
+  {
     "vehicleId": "volvo-ex30-single-motor-extended-range",
     "fileTitle": "File:Volvo EX30 Auto Zuerich 2023 1X7A0949.jpg",
     "author": "Alexander-93",
@@ -1380,6 +1812,15 @@
     "licenseName": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volvo_XC60_(SPA)_FL_1X7A0185.jpg",
+    "modified": true
+  },
+  {
+    "vehicleId": "volvo-xc90-recharge-t8-awd",
+    "fileTitle": "File:Osaka Mobility Show 2023 (65) - Volvo XC90 RECHARGE Ultimate T8 AWD plug-in hybrid (5LA-LB420XCP2A).jpg",
+    "author": "Tokumeigakarinoaoshima",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Mobility_Show_2023_(65)_-_Volvo_XC90_RECHARGE_Ultimate_T8_AWD_plug-in_hybrid_(5LA-LB420XCP2A).jpg",
     "modified": true
   }
 ]

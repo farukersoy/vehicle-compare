@@ -1876,6 +1876,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 69,
     co2WltpGkm: 21,
     source: 'piehler-2026',
+    image: '/cars/volkswagen-xl1.webp',
   },
   {
     id: 'dacia-spring-electric-268-kwh',
@@ -1923,6 +1924,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 67,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/mitsubishi-i-miev-citroen-c-zero-peugeot-ion.webp',
   },
   {
     id: 'volkswagen-e-up-323-kwh',
@@ -1946,6 +1948,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 83,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/volkswagen-e-up-323-kwh.webp',
   },
   {
     id: 'skoda-citigo-e-iv-seat-mii-electric',
@@ -1969,6 +1972,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 83,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/skoda-citigo-e-iv-seat-mii-electric.webp',
   },
   {
     id: 'renault-twingo-e-tech-electric-22-kwh',
@@ -2016,6 +2020,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 136,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/hyundai-ioniq-elektro-28-383-kwh.webp',
   },
   {
     id: 'smart-eq-fortwo-176-kwh',
@@ -2085,6 +2090,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 170,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/bmw-i3-120-ah-422-kwh.webp',
   },
   {
     id: 'hyundai-inster-49-kwh',
@@ -2132,6 +2138,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 136,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/volkswagen-e-golf-358-kwh.webp',
   },
   {
     id: 'tesla-model-3-standard-range-rwd-60-kwh',
@@ -2155,6 +2162,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 283,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/tesla-model-3-standard-range-rwd-60-kwh.webp',
   },
   {
     id: 'hyundai-ioniq-6-long-range-rwd-774-kwh',
@@ -2274,6 +2282,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 135,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/renault-zoe-ze-50-r135.webp',
   },
   {
     id: 'byd-dolphin-604-kwh',
@@ -2393,6 +2402,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/mg-mg4-electric-standard-comfort-51-64-kwh.webp',
   },
   {
     id: 'kia-ev3-long-range-814-kwh',
@@ -2608,6 +2618,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 171,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/gwm-03-funky-cat-63-kwh.webp',
   },
   {
     id: 'tesla-model-y-standard-range-rwd-60-kwh',
@@ -2655,6 +2666,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 156,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/mg-mg5-electric-long-range-611-kwh.webp',
   },
   {
     id: 'byd-seal-design-rwd-825-kwh',
@@ -2678,6 +2690,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 313,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/byd-seal-design-rwd-825-kwh.webp',
   },
   {
     id: 'nissan-leaf-24-30-40-kwh-gen-1-2',
@@ -3249,6 +3262,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 252,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/volvo-c40-ec40-recharge-single-motor-82-kwh.webp',
   },
   {
     id: 'ford-mustang-mach-e-extended-range-rwd-987-kwh',
@@ -3296,6 +3310,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 183,
     co2WltpGkm: 18,
     source: 'piehler-2026',
+    image: '/cars/kia-niro-16-gdi-plug-in-hybrid.webp',
   },
   {
     id: 'volkswagen-passat-variant-15-ehybrid-b9-2025',
@@ -3343,6 +3358,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 9,
     source: 'piehler-2026',
+    image: '/cars/skoda-superb-combi-15-tsi-iv-gen-4-2025.webp',
   },
   {
     id: 'bmw-i7-xdrive60-g70',
@@ -3390,6 +3406,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 564,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/fisker-ocean-extreme-113-kwh.webp',
   },
   {
     id: 'mercedes-benz-cla-250-e-coupe',
@@ -3413,6 +3430,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 218,
     co2WltpGkm: 20,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-cla-250-e-coupe.webp',
   },
   {
     id: 'audi-e-tron-gt-quattro',
@@ -3484,6 +3502,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 150,
     co2WltpGkm: 27,
     source: 'piehler-2026',
+    image: '/cars/opel-ampera-chevrolet-volt-gen-1.webp',
   },
   {
     id: 'mercedes-benz-a-250-e-w177',
@@ -3507,6 +3526,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 218,
     co2WltpGkm: 21,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-a-250-e-w177.webp',
   },
   {
     id: 'hyundai-ioniq-9-long-range-rwd-1103-kwh-2025',
@@ -3554,6 +3574,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 170,
     co2WltpGkm: 13,
     source: 'piehler-2026',
+    image: '/cars/bmw-i3-rex-range-extender.webp',
   },
   {
     id: 'kia-ceed-sportswagon-xceed-16-gdi-phev',
@@ -3577,6 +3598,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 141,
     co2WltpGkm: 30,
     source: 'piehler-2026',
+    image: '/cars/kia-ceed-sportswagon-xceed-16-gdi-phev.webp',
   },
   {
     id: 'volkswagen-golf-14-ehybrid-gte-viii',
@@ -3600,6 +3622,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 245,
     co2WltpGkm: 26,
     source: 'piehler-2026',
+    image: '/cars/volkswagen-golf-14-ehybrid-gte-viii.webp',
   },
   {
     id: 'bmw-ix-xdrive50',
@@ -3647,6 +3670,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 313,
     co2WltpGkm: 13,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-c-300-e-w206.webp',
   },
   {
     id: 'volkswagen-tiguan-15-ehybrid-gen-3-2025',
@@ -3694,6 +3718,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 24,
     source: 'piehler-2026',
+    image: '/cars/audi-a3-sportback-40-tfsi-e-8y.webp',
   },
   {
     id: 'mercedes-benz-eqc-400-4matic-n293',
@@ -3717,6 +3742,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 408,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-eqc-400-4matic-n293.webp',
   },
   {
     id: 'cupra-leon-14-e-hybrid',
@@ -3811,6 +3837,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 245,
     co2WltpGkm: 15,
     source: 'piehler-2026',
+    image: '/cars/bmw-225xe-active-tourer-u06.webp',
   },
   {
     id: 'peugeot-308-hybrid-180-225',
@@ -3834,6 +3861,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 225,
     co2WltpGkm: 26,
     source: 'piehler-2026',
+    image: '/cars/peugeot-308-hybrid-180-225.webp',
   },
   {
     id: 'byd-seal-u-dm-i-boost-design',
@@ -3953,6 +3981,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 38,
     source: 'piehler-2026',
+    image: '/cars/volkswagen-golf-gte-vii-gen-1.webp',
   },
   {
     id: 'audi-a3-sportback-e-tron-8v-gen-1',
@@ -3976,6 +4005,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 38,
     source: 'piehler-2026',
+    image: '/cars/audi-a3-sportback-e-tron-8v-gen-1.webp',
   },
   {
     id: 'volkswagen-passat-gte-variant-b8',
@@ -4071,6 +4101,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 313,
     co2WltpGkm: 12,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-e-300-e-w214.webp',
   },
   {
     id: 'bmw-x1-xdrive30e-u11',
@@ -4190,6 +4221,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 408,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/audi-e-tron-55-q8-e-tron-55-quattro.webp',
   },
   {
     id: 'ds-4-e-tense-225',
@@ -4309,6 +4341,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 170,
     co2WltpGkm: 21,
     source: 'piehler-2026',
+    image: '/cars/mazda-mx-30-e-skyactiv-r-ev.webp',
   },
   {
     id: 'bmw-330e-limousine-g20',
@@ -4332,6 +4365,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 292,
     co2WltpGkm: 30,
     source: 'piehler-2026',
+    image: '/cars/bmw-330e-limousine-g20.webp',
   },
   {
     id: 'bmw-530e-limousine-g60',
@@ -4355,6 +4389,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 299,
     co2WltpGkm: 14,
     source: 'piehler-2026',
+    image: '/cars/bmw-530e-limousine-g60.webp',
   },
   {
     id: 'citroen-c5-x-hybrid-225',
@@ -4402,6 +4437,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 250,
     co2WltpGkm: 26,
     source: 'piehler-2026',
+    image: '/cars/ds-9-e-tense-250-360-4x4.webp',
   },
   {
     id: 'lynk-co-01-phev',
@@ -4425,6 +4461,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 261,
     co2WltpGkm: 27,
     source: 'piehler-2026',
+    image: '/cars/lynk-co-01-phev.webp',
   },
   {
     id: 'volvo-v90-recharge-t6-t8-awd',
@@ -4472,6 +4509,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 299,
     co2WltpGkm: 21,
     source: 'piehler-2026',
+    image: '/cars/bmw-x3-30e-xdrive-g45-2025.webp',
   },
   {
     id: 'mercedes-benz-eqv-300-lang-90-kwh',
@@ -4518,6 +4556,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 224,
     co2WltpGkm: 42,
     source: 'piehler-2026',
+    image: '/cars/bmw-225xe-active-tourer-f45-gen-1.webp',
   },
   {
     id: 'audi-q3-45-tfsi-e',
@@ -4637,6 +4676,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 279,
     co2WltpGkm: 48,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-c-350-e-w205-gen-1.webp',
   },
   {
     id: 'audi-a6-50-tfsi-e-quattro-c8',
@@ -4660,6 +4700,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 299,
     co2WltpGkm: 24,
     source: 'piehler-2026',
+    image: '/cars/audi-a6-50-tfsi-e-quattro-c8.webp',
   },
   {
     id: 'ford-f-150-lightning-98-kwh-eu-import',
@@ -4802,6 +4843,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 381,
     co2WltpGkm: 20,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-gle-400-e-4matic-v167.webp',
   },
   {
     id: 'bmw-x5-xdrive50e-g05',
@@ -4849,6 +4891,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 489,
     co2WltpGkm: 22,
     source: 'piehler-2026',
+    image: '/cars/bmw-750e-xdrive-g70.webp',
   },
   {
     id: 'mercedes-benz-s-580-e-w223',
@@ -4872,6 +4915,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 510,
     co2WltpGkm: 15,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-s-580-e-w223.webp',
   },
   {
     id: 'volvo-xc90-recharge-t8-awd',
@@ -4895,6 +4939,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 455,
     co2WltpGkm: 28,
     source: 'piehler-2026',
+    image: '/cars/volvo-xc90-recharge-t8-awd.webp',
   },
   {
     id: 'mitsubishi-outlander-phev-2013-2021-gen-1',
@@ -5061,6 +5106,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 830,
     co2WltpGkm: 149,
     source: 'piehler-2026',
+    image: '/cars/ferrari-296-gtb-gts.webp',
   },
   {
     id: 'land-rover-defender-110-p400e',
@@ -5084,6 +5130,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 404,
     co2WltpGkm: 64,
     source: 'piehler-2026',
+    image: '/cars/land-rover-defender-110-p400e.webp',
   },
   {
     id: 'bentley-flying-spur-hybrid',
@@ -5131,6 +5178,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 380,
     co2WltpGkm: 79,
     source: 'piehler-2026',
+    image: '/cars/jeep-wrangler-unlimited-4xe.webp',
   },
   {
     id: 'bentley-bentayga-hybrid',
@@ -5178,6 +5226,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 1000,
     co2WltpGkm: 154,
     source: 'piehler-2026',
+    image: '/cars/ferrari-sf90-stradale-spider.webp',
   },
   {
     id: 'lamborghini-urus-se',
