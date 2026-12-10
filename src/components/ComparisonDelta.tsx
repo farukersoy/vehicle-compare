@@ -50,9 +50,9 @@ export default function ComparisonDelta({ reference, comparison, t, timeCostPer1
       className={`rounded-xl border ${tone.band} px-4 py-4 sm:px-6 sm:py-5
                   lg:px-4 lg:py-6 lg:h-full lg:flex lg:flex-col lg:justify-center lg:text-center`}
     >
-      <div className="flex items-center justify-between gap-3 lg:flex-col lg:gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:flex-col lg:gap-2">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-page">{t.differencePer100}</p>
-        <span className={`inline-flex items-center h-7 px-2.5 rounded-full text-xs font-semibold ${tone.pill}`}>
+        <span className={`inline-flex items-center h-7 px-2.5 rounded-full text-xs font-semibold whitespace-nowrap ${tone.pill}`}>
           {opelWins ? t.opelCheaper : t.rivalCheaper}
         </span>
       </div>
@@ -79,13 +79,13 @@ export default function ComparisonDelta({ reference, comparison, t, timeCostPer1
       <div className="mt-4 pt-4 border-t border-ink/10 grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
         <div>
           <p className="text-xs text-muted-page">{t.co2Difference}</p>
-          <p className={`font-mono font-semibold text-[15px] tabular-nums ${co2Ink}`}>
+          <p className={`font-semibold text-[15px] tabular-nums ${co2Ink}`}>
             {signedCo2} g/km
           </p>
         </div>
         <div className="text-right lg:text-center">
           <p className="text-xs text-muted-page">{t.annualAt} {fmtCH(ANNUAL_KM)} km</p>
-          <p className={`font-mono font-semibold text-[15px] tabular-nums ${tone.ink}`}>
+          <p className={`font-semibold text-[15px] tabular-nums ${tone.ink}`}>
             CHF {fmtCH(annualDiff)}
           </p>
           <p className="text-xs text-muted-page">{fmtCH(annualCO2)} kg CO₂</p>

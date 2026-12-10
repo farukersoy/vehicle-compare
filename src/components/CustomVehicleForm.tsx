@@ -35,7 +35,7 @@ export default function CustomVehicleForm({ value, errors, onChange, t }: Props)
         <input id={`${id}-${f}`} type="text" inputMode="decimal" autoComplete="off" spellCheck={false}
           value={value[f]} onChange={(e) => set({ [f]: e.target.value.replace(',', '.') })}
           aria-invalid={!!err} aria-describedby={err ? `${id}-${f}-err` : undefined}
-          className={`w-full min-h-11 rounded-lg border bg-surface px-3 font-mono text-base text-ink tabular-nums
+          className={`w-full min-h-11 rounded-lg border bg-surface px-3 text-base text-ink tabular-nums
                       focus:outline-none focus:ring-2 focus:ring-accent
                       ${err ? 'border-attention' : 'border-border'}`} />
         {err && <p id={`${id}-${f}-err`} className="mt-1 text-xs text-attention-ink">{err}</p>}

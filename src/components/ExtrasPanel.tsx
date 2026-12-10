@@ -72,7 +72,7 @@ export default function ExtrasPanel({ vehicle, value, onChange, t }: Props) {
             <div>
               <label htmlFor={`${panelId}-share`} className="flex items-baseline justify-between gap-3 mb-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted">{t.electricShare}</span>
-                <span className="font-mono text-sm text-ink tabular-nums">{sharePct} %</span>
+                <span className="text-sm text-ink tabular-nums">{sharePct} %</span>
               </label>
               <input id={`${panelId}-share`} type="range" min={0} max={100} step={1} value={sharePct}
                 onChange={(e) => onChange({ ...value, electricShare: Number(e.target.value) / 100 })}

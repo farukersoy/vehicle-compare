@@ -6,11 +6,11 @@ import { BRAND } from '@/lib/i18n'
  */
 export default function Wordmark() {
   return (
-    <span className="flex flex-col leading-tight">
-      <span className="font-display text-base tracking-tight text-ink">
+    <span className="flex flex-col gap-0.5">
+      <span className="font-display text-lg leading-none tracking-tight text-ink">
         <b className="font-bold">{BRAND.short}</b><span className="font-medium">{BRAND.rest}</span>
       </span>
-      <span className="text-[11px] text-muted-page">{BRAND.subtitle}</span>
+      <span className="text-xs leading-none text-muted-page">{BRAND.subtitle}</span>
     </span>
   )
 }

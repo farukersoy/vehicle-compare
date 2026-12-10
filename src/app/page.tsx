@@ -150,7 +150,7 @@ export default function Home() {
           <Link href="/methodik" className="text-ink underline underline-offset-2">{t.methodology}.</Link>
         </p>
         {/* Current price basis in one line (follows the settings) */}
-        <p className="mt-2 text-sm text-muted-page font-mono tabular-nums">
+        <p className="mt-2 text-sm text-muted-page tabular-nums">
           {t.introGrid} {settings.co2GridGkwh} g/kWh · {t.introFuel} CHF {settings.fuelPriceCHF.toFixed(3)}/L · {t.introPower} CHF {settings.homePriceCHF.toFixed(3)}/kWh
         </p>
       </div>
@@ -192,7 +192,7 @@ export default function Home() {
           )}
 
           {/* Compared car */}
-          <div className="order-3 min-w-0">
+          <div className={`order-3 min-w-0 ${(selectedVehicle && selectedResult) || isCustom ? '' : 'hidden md:block'}`}>
             {(selectedVehicle && selectedResult && selectedExtras) || isCustom ? (
               <div key={isCustom ? CUSTOM_ID : selectedVehicle!.id} className="animate-card-in h-full">
                 <LargeVehicleCard
@@ -214,15 +214,20 @@ export default function Home() {
                 />
               </div>
             ) : (
-              // The whole placeholder is one tap target that scrolls down to the picker.
+              // Compact placeholder (tablet/desktop only — on mobile the picker follows the Opel card
+              // directly). One tap target that scrolls down to the picker.
               <button type="button" onClick={() => smoothScrollTo(pickerRef.current)}
-                className="group w-full h-full min-h-[220px] rounded-xl border-2 border-dashed border-border bg-surface/60
-                           flex flex-col items-center justify-center gap-4 p-6 text-center
-                           hover:border-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                <IconCar size={40} className="text-muted" />
-                <span className="font-display font-semibold text-lg text-ink max-w-[16rem]">{t.pickPrompt}</span>
-                <span className="inline-flex items-center min-h-11 px-6 rounded-full bg-accent text-white text-sm font-semibold
-                                 group-hover:bg-ink/90">
+                className="group w-full rounded-xl border-2 border-dashed border-border bg-surface/60
+                           flex flex-col items-center justify-center gap-3 px-6 py-10 text-center
+                           transition-colors hover:border-slate-300 hover:bg-surface
+                           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                <span className="size-12 rounded-full bg-sunken flex items-center justify-center">
+                  <IconCar size={28} className="text-muted" />
+                </span>
+                <span className="font-display font-semibold text-lg text-ink">{t.pickPrompt}</span>
+                <span className="text-sm text-muted max-w-[18rem]">{t.pickHint}</span>
+                <span className="mt-1 inline-flex items-center min-h-11 px-6 rounded-full bg-accent text-white text-sm font-semibold
+                                 transition-colors group-hover:bg-ink/90">
                   {t.pickVehicle}
                 </span>
               </button>
@@ -269,7 +274,7 @@ export default function Home() {
               {referenceVehicle.brand} vs {selectedName}
             </span>
             <span className={`ml-auto inline-flex items-center h-7 px-2.5 rounded-full text-sm font-semibold
-                              font-mono tabular-nums whitespace-nowrap
+                              tabular-nums whitespace-nowrap
                               ${costDiff >= 0 ? 'bg-positive-soft text-positive-ink' : 'bg-attention-soft text-attention-ink'}`}>
               {formatCostDiff(costDiff)}<span className="text-xs font-normal ml-1">/100 km</span>
             </span>

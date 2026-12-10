@@ -7,9 +7,11 @@
      attention on surface 4.8:1 · attention-ink on attention-soft 5.9:1.
      #16A37A (positive) is 3.2:1 on white: fine for fills, dots, borders and
      icons, too light for small text, so text and the range badge use
-     positive-ink instead. */
+     positive-ink instead.
+     muted was #64748B (4.8:1 on white, but only 4.3:1 on the sunken/page tints):
+     darkened to #5B6A7E so secondary text passes AA (4.5:1) on every surface. */
   --color-ink:            #0B1F3A;
-  --color-muted:          #64748B;  /* secondary text on white surfaces */
+  --color-muted:          #5B6A7E;  /* secondary text on white surfaces */
   --color-muted-page:     #556274;  /* secondary text on the page background */
   --color-surface:        #FFFFFF;
   --color-page:           #F6F7F9;
@@ -28,8 +30,11 @@
   /* Fonts */
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-sans:    var(--font-inter), system-ui, sans-serif;
-  --font-mono:    var(--font-jetbrains), ui-monospace, monospace;
 }
+
+/* Numbers: the UI font with tabular figures (aligned columns, no jumping while counting up),
+   not a monospace font. */
+.tabular-nums { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
 html {
   scroll-behavior: smooth;
@@ -97,4 +102,12 @@ body {
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Keyboard focus: one visible ring for links and anything without its own focus style. */
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

@@ -38,3 +38,28 @@ export default function BrandLogo({ brand, size = 28, className = '' }: Props) {
     </span>
   )
 }
+
+/**
+ * Brand mark on a tile: the same rounded square for every brand, whether it has a logo or a
+ * monogram, so the two look equally finished. Logo and letters share one tone (ink).
+ */
+export function BrandMark({ brand, size = 32 }: { brand: string; size?: number }) {
+  const path = BRAND_LOGO_PATHS[brand]
+  const letters = initials(brand)
+  return (
+    <span role="img" aria-label={brand}
+      className="inline-flex flex-shrink-0 items-center justify-center rounded-lg bg-sunken border border-border/70 text-ink select-none"
+      style={{ width: size, height: size }}>
+      {path ? (
+        <svg aria-hidden="true" viewBox="0 0 24 24" width={Math.round(size * 0.6)} height={Math.round(size * 0.6)} fill="currentColor">
+          <path d={path} />
+        </svg>
+      ) : (
+        <span aria-hidden="true" className="font-display font-semibold leading-none tracking-tight"
+              style={{ fontSize: Math.round(size * (letters.length > 1 ? 0.36 : 0.44)) }}>
+          {letters}
+        </span>
+      )}
+    </span>
+  )
+}

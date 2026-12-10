@@ -131,9 +131,9 @@ export default function VehicleGrid({ vehicles, results, selectedId, onSelect, t
             const result = results.get(v.id)
             if (!result) return null
             return (
-              <ThumbVehicleCard key={v.id} vehicle={v} result={result}
+              <ThumbVehicleCard key={v.id} vehicle={v} result={result} t={t}
                 isSelected={v.id === selectedId} onClick={() => onSelect(v.id)}
-                revealDelayMs={Math.min(i % PAGE_SIZE, 8) * 30} rangeLabel={t.range} rangeLabelPhev={t.rangeElectric} />
+                revealDelayMs={Math.min(i % PAGE_SIZE, 8) * 30} />
             )
           })}
       </div>

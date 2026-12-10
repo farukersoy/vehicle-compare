@@ -1,7 +1,7 @@
 'use client'
 
 import VehicleVisual from './VehicleVisual'
-import BrandLogo from './BrandLogo'
+import { BrandMark } from './BrandLogo'
 import { IconBolt, IconClock, IconFuel, IconHome, IconLeaf } from './Icons'
 import { Segmented } from './Controls'
 import ExtrasPanel from './ExtrasPanel'
@@ -17,9 +17,24 @@ export const CARD_SHADOW =
 
 // ─── Small building blocks ────────────────────────────────────────────────────
 
-function BrandDot({ color }: { color: string }) {
-  // The only place a brand colour appears: a tiny identifying dot.
-  return <span aria-hidden className="inline-block size-1.5 rounded-full flex-shrink-0" style={{ background: color }} />
+/** Photo box: one aspect ratio (8:5, the format of every photo file), one white tone, no inner
+ *  padding, so cars from different sources line up. The image file is 8:5 too, so nothing is
+ *  cropped and nothing shifts while it loads. */
+const PHOTO_BOX = 'relative aspect-[8/5] rounded-lg bg-surface border border-border overflow-hidden'
+
+/** Discreet "Symbolbild" caption for images that are not this exact model. */
+function SymbolbildTag({ vehicleId, t, small = false }: { vehicleId: string; t: Translation; small?: boolean }) {
+  const kind = imageKind(vehicleId)
+  if (kind !== 'ai' && kind !== 'similar') return null
+  const similar = kind === 'similar'
+  return (
+    <span title={similar ? t.similarModel : undefined}
+          aria-label={similar ? `${t.illustration} – ${t.similarModel}` : t.illustration}
+          className={`absolute bottom-1.5 right-1.5 z-10 px-1.5 rounded bg-surface/90 text-muted leading-5
+                      ${small ? 'text-[11px]' : 'text-xs'} ${similar ? 'cursor-help' : 'pointer-events-none'}`}>
+      {t.illustration}
+    </span>
+  )
 }
 
 function TypePill({ type, overlay = false }: { type: Vehicle['type']; overlay?: boolean }) {
@@ -100,17 +115,12 @@ export function LargeVehicleCard({
           )}
         </div>
 
-        {/* Identity */}
+        {/* Identity: brand mark · BRAND (small caps) · model as the title */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="size-11 rounded-xl bg-sunken flex items-center justify-center flex-shrink-0">
-            <BrandLogo brand={brandLine} size={26} className="text-ink" />
-          </div>
+          <BrandMark brand={brandLine} size={44} />
           <div className="min-w-0">
-            <p className="flex items-center gap-2 font-display font-semibold text-lg leading-tight text-ink">
-              <span className="truncate">{brandLine}</span>
-              {!isCustom && <BrandDot color={vehicle.brandColor} />}
-            </p>
-            <p className="text-sm text-muted leading-snug truncate">{modelLine}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted truncate">{brandLine}</p>
+            <p className="font-display font-semibold text-lg leading-snug text-ink line-clamp-2">{modelLine}</p>
           </div>
         </div>
 
@@ -123,8 +133,8 @@ export function LargeVehicleCard({
 
         {/* Visual — reserved 16:9 box, so no layout shift */}
         {!isCustom && (
-        <div className="relative aspect-[16/9] rounded-lg bg-sunken overflow-hidden">
-          <VehicleVisual vehicle={vehicle} priority={priority} className="p-3"
+        <div className={PHOTO_BOX}>
+          <VehicleVisual vehicle={vehicle} priority={priority}
                          sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 45vw, 420px" />
           {cheaperBadgeLabel && (
             <span className={`absolute top-2 left-2 z-10 inline-flex items-center h-7 px-2.5 rounded-full
@@ -135,19 +145,8 @@ export function LargeVehicleCard({
               {cheaperBadgeLabel}
             </span>
           )}
-          {/* Not this exact model (AI illustration or a similar model): subtle "Symbolbild" caption
-              bottom-right, clear of the top-left "cheaper" badge. A similar model adds a tooltip. */}
-          {vehicle.image && imageKind(vehicle.id) === 'ai' && (
-            <span className="absolute bottom-1.5 right-2 z-10 px-1.5 rounded bg-surface/80 text-[12px] leading-5 text-muted pointer-events-none">
-              {t.illustration}
-            </span>
-          )}
-          {vehicle.image && imageKind(vehicle.id) === 'similar' && (
-            <span title={t.similarModel} aria-label={`${t.illustration} – ${t.similarModel}`}
-                  className="absolute bottom-1.5 right-2 z-10 px-1.5 rounded bg-surface/80 text-[12px] leading-5 text-muted cursor-help">
-              {t.illustration}
-            </span>
-          )}
+          {/* Not this exact model (AI illustration or a similar model): "Symbolbild", bottom-right */}
+          {vehicle.image && <SymbolbildTag vehicleId={vehicle.id} t={t} />}
         </div>
         )}
 
@@ -190,7 +189,7 @@ export function LargeVehicleCard({
                 <span className="flex items-center gap-1.5 text-muted">
                   <IconBolt size={14} /> {fmt2(result.electricKwhUsed)} kWh
                 </span>
-                <span className="font-mono text-ink tabular-nums">CHF {fmt2(result.electricCostPer100km)}</span>
+                <span className="text-ink tabular-nums">CHF {fmt2(result.electricCostPer100km)}</span>
               </div>
             )}
             {result.fuelLUsed > 0 && (
@@ -198,7 +197,7 @@ export function LargeVehicleCard({
                 <span className="flex items-center gap-1.5 text-muted">
                   <IconFuel size={14} /> {fmt2(result.fuelLUsed)} L
                 </span>
-                <span className="font-mono text-ink tabular-nums">CHF {fmt2(result.fuelCostPer100km)}</span>
+                <span className="text-ink tabular-nums">CHF {fmt2(result.fuelCostPer100km)}</span>
               </div>
             )}
           </div>
@@ -210,11 +209,11 @@ export function LargeVehicleCard({
                 <span className="flex items-center gap-1.5 text-ink font-semibold">
                   <IconClock size={14} /> {t.timeCost}
                 </span>
-                <span className="font-mono text-ink tabular-nums whitespace-nowrap">CHF {fmt2(time.timeCostPer100km)}<span className="text-xs text-muted">/100 km</span></span>
+                <span className="text-ink tabular-nums whitespace-nowrap">CHF {fmt2(time.timeCostPer100km)}<span className="text-xs text-muted">/100 km</span></span>
               </div>
               <div className="flex justify-between gap-3 text-xs text-muted">
                 <span>{t.timeCostTotal} {fmtCH(time.km)} km · {t.timeValueNote}</span>
-                <span className="font-mono tabular-nums whitespace-nowrap">CHF {fmtCH(time.timeCostTotal, 2)}</span>
+                <span className="tabular-nums whitespace-nowrap">CHF {fmtCH(time.timeCostTotal, 2)}</span>
               </div>
             </div>
           )}
@@ -232,19 +231,19 @@ export function LargeVehicleCard({
             <dl className="space-y-1">
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-page">{t.electricity} {fmtCH(vehicle.invoice.electricityKwh, 2)} kWh</dt>
-                <dd className="font-mono text-ink tabular-nums">CHF {fmtCH(vehicle.invoice.electricityCHF, 2)}</dd>
+                <dd className="text-ink tabular-nums">CHF {fmtCH(vehicle.invoice.electricityCHF, 2)}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-page">{t.petrol} {fmtCH(vehicle.invoice.fuelL, 2)} L</dt>
-                <dd className="font-mono text-ink tabular-nums">CHF {fmtCH(vehicle.invoice.fuelCHF, 2)}</dd>
+                <dd className="text-ink tabular-nums">CHF {fmtCH(vehicle.invoice.fuelCHF, 2)}</dd>
               </div>
               <div className="flex justify-between gap-3 pt-1.5 mt-1.5 border-t border-border font-semibold">
                 <dt className="text-ink">{t.total}</dt>
-                <dd className="font-mono text-ink tabular-nums">CHF {fmtCH(vehicle.invoice.totalCHF, 2)}</dd>
+                <dd className="text-ink tabular-nums">CHF {fmtCH(vehicle.invoice.totalCHF, 2)}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-page">{t.per100km}</dt>
-                <dd className="font-mono text-ink tabular-nums">CHF {fmt2(vehicle.invoice.costPer100kmCHF)}</dd>
+                <dd className="text-ink tabular-nums">CHF {fmt2(vehicle.invoice.costPer100kmCHF)}</dd>
               </div>
             </dl>
             <p className="mt-2 text-xs leading-snug text-muted-page">{t.referenceDataNote}</p>
@@ -255,7 +254,7 @@ export function LargeVehicleCard({
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="text-muted truncate">{vehicle.segment}</span>
           {result && (
-          <span className="flex items-center gap-1.5 font-mono text-ink tabular-nums whitespace-nowrap">
+          <span className="flex items-center gap-1.5 text-ink tabular-nums whitespace-nowrap">
             <IconLeaf size={14} className="text-muted" />
             {fmtCO2(result.co2TotalGkm)} g/km CO₂
           </span>
@@ -282,61 +281,60 @@ interface ThumbProps {
   result: CostResult
   isSelected: boolean
   onClick: () => void
+  t: Translation
   /** Stagger delay (ms) for the on-mount reveal animation. */
   revealDelayMs?: number
-  /** Short caption under the range badge (e.g. "Reichweite"). */
-  rangeLabel: string
-  /** Caption for plug-in hybrids (electric WLTP range). */
-  rangeLabelPhev?: string
 }
 
-export function ThumbVehicleCard({
-  vehicle, result, isSelected, onClick, revealDelayMs = 0, rangeLabel, rangeLabelPhev,
-}: ThumbProps) {
+/**
+ * Picker card. Fixed rhythm so every card in a row has the same height: 8:5 photo (type pill on
+ * it), brand mark + BRAND + model (always two lines tall), price, range chip.
+ */
+export function ThumbVehicleCard({ vehicle, result, isSelected, onClick, t, revealDelayMs = 0 }: ThumbProps) {
+  const rangeCaption = vehicle.type === 'PHEV' ? t.rangeElectricShort : t.range
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={isSelected}
       style={{ animation: 'card-reveal 0.35s ease-out both', animationDelay: `${revealDelayMs}ms` }}
-      className={`w-full h-full text-left bg-surface rounded-xl border p-3 flex flex-col gap-2
-                  transition-[border-color,box-shadow] duration-150
+      className={`group w-full h-full text-left bg-surface rounded-xl border p-2 sm:p-3 flex flex-col gap-3
+                  transition-[border-color,box-shadow,transform] duration-150
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2
                   ${isSelected
                     ? 'border-accent ring-1 ring-accent shadow-md'
-                    : 'border-border hover:border-slate-300 hover:shadow-sm'}`}
+                    : 'border-border hover:border-slate-300 hover:shadow-md motion-safe:hover:-translate-y-0.5'}`}
     >
-      {/* Logo + range badge */}
-      <div className="flex items-start justify-between gap-2 min-h-7">
-        <div className="size-7 rounded-lg bg-sunken flex items-center justify-center flex-shrink-0">
-          <BrandLogo brand={vehicle.brand} size={16} className="text-ink" />
+      {/* Photo — reserved 8:5 box, type pill overlaid */}
+      <div className={PHOTO_BOX}>
+        <VehicleVisual vehicle={vehicle}
+                       sizes="(max-width: 639px) 46vw, (max-width: 1023px) 31vw, (max-width: 1279px) 23vw, 220px" />
+        <span className="absolute top-1.5 left-1.5 z-10"><TypePill type={vehicle.type} overlay /></span>
+        {vehicle.image && <SymbolbildTag vehicleId={vehicle.id} t={t} small />}
+      </div>
+
+      {/* Identity: mark · BRAND · model (clamped to two lines, always two lines tall) */}
+      <div className="flex items-start gap-2 px-1">
+        <BrandMark brand={vehicle.brand} size={28} />
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted leading-4 truncate">{vehicle.brand}</p>
+          <p className="font-display font-semibold text-[15px] leading-5 text-ink line-clamp-2 min-h-10">{vehicle.model}</p>
         </div>
+      </div>
+
+      {/* Price + range — pinned to the bottom */}
+      <div className="mt-auto px-1 flex flex-col gap-2">
+        <p className="text-base font-semibold tabular-nums text-ink leading-none">
+          CHF {fmt2(result.costPer100kmCHF)}
+          <span className="text-xs font-normal text-muted ml-1">/100 km</span>
+        </p>
         {vehicle.rangeKm != null && (
-          <RangeBadge km={vehicle.rangeKm} caption={vehicle.type === 'PHEV' ? rangeLabelPhev ?? rangeLabel : rangeLabel} compact />
+          <span className="self-start inline-flex items-center h-6 px-2 rounded-full bg-positive-soft text-positive-ink
+                           text-xs font-semibold tabular-nums whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
+            ≈ {fmtCH(vehicle.rangeKm)} km <span className="font-normal ml-1">{rangeCaption}</span>
+          </span>
         )}
       </div>
-
-      {/* Visual — reserved 4:3 box; type pill overlaid */}
-      <div className="relative aspect-[4/3] rounded-lg bg-sunken overflow-hidden">
-        <VehicleVisual vehicle={vehicle} className="p-1.5"
-                       sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 230px" />
-        <span className="absolute top-1.5 left-1.5 z-10"><TypePill type={vehicle.type} overlay /></span>
-      </div>
-
-      {/* Name */}
-      <div className="min-w-0">
-        <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink font-display leading-tight">
-          <span className="truncate">{vehicle.brand}</span>
-          <BrandDot color={vehicle.brandColor} />
-        </p>
-        <p className="text-xs text-muted truncate mt-0.5">{vehicle.model}</p>
-      </div>
-
-      {/* Cost */}
-      <p className="mt-auto font-mono font-semibold text-sm tabular-nums text-ink">
-        CHF {fmt2(result.costPer100kmCHF)}
-        <span className="text-xs font-normal text-muted ml-1">/100 km</span>
-      </p>
     </button>
   )
 }

@@ -77,7 +77,7 @@ export default function SettingsBar({ settings, onChange, t }: Props) {
                 value={settings.co2GridGkwh}
                 onChange={(e) => onChange({ co2GridGkwh: Number(e.target.value) })}
                 className="range-input flex-1 min-w-0 lg:w-36 lg:flex-none" />
-              <span className="font-mono text-sm text-ink tabular-nums whitespace-nowrap w-20 text-right">
+              <span className="text-sm text-ink tabular-nums whitespace-nowrap w-20 text-right">
                 {settings.co2GridGkwh} g/kWh
               </span>
             </div>
@@ -89,7 +89,7 @@ export default function SettingsBar({ settings, onChange, t }: Props) {
               <span className="text-sm text-muted mr-1.5">CHF</span>
               <DecimalInput id="fuel-price" value={settings.fuelPriceCHF} min={0} max={10}
                 onCommit={(v) => onChange({ fuelPriceCHF: v })}
-                className="w-20 h-11 font-mono text-base text-ink tabular-nums bg-transparent focus:outline-none" />
+                className="w-20 h-11 text-base text-ink tabular-nums bg-transparent focus:outline-none" />
               <span className="text-sm text-muted ml-1">/L</span>
             </div>
           </Field>

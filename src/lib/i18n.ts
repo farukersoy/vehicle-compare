@@ -27,6 +27,8 @@ export interface TranslationShape {
   referenceDataNote: string
   /** Range-badge caption for plug-in hybrids (electric WLTP range). */
   rangeElectric: string
+  /** Short PHEV range caption for the picker cards (the PHEV pill is on the photo). */
+  rangeElectricShort: string
   // ── Part C: optional extra assumptions ──
   extrasTitle: string
   extrasHint: string
@@ -71,6 +73,7 @@ export interface TranslationShape {
   opelCheaper: string
   rivalCheaper: string
   pickPrompt: string
+  pickHint: string
   charging: string
   chargingAlwaysHome: string
   home: string
@@ -127,6 +130,7 @@ export const translations: Record<Lang, TranslationShape> = {
     referenceDataNote:
       "Reale Messdaten des Fahrzeughalters auf 22'849 km, Strom- und Benzinverbrauch gemäss Streckenmix, erfasst mit der myOpel App. Strom: Zählerstand x Stromtarif. Benzin: Quittungen.",
     rangeElectric: 'elektrisch (WLTP)',
+    rangeElectricShort: 'elektrisch',
     extrasTitle: 'Weitere Annahmen (optional)',
     extrasHint: 'Standardmässig aus. Ändert nur dieses Fahrzeug.',
     chargingStops: 'Ladestopps',
@@ -167,7 +171,8 @@ export const translations: Record<Lang, TranslationShape> = {
     estimated: 'Berechnet',
     opelCheaper: 'Referenzfahrzeug günstiger',
     rivalCheaper: 'Vergleichsfahrzeug günstiger',
-    pickPrompt: 'Wählen Sie unten ein Fahrzeug',
+    pickPrompt: 'Mit welchem Fahrzeug vergleichen?',
+    pickHint: 'Elektroauto oder Plug-in-Hybrid aus der Liste unten.',
     charging: 'Laden',
     chargingAlwaysHome: 'Laden: immer zu Hause',
     home: 'Zuhause',
@@ -218,6 +223,7 @@ export const translations: Record<Lang, TranslationShape> = {
     referenceDataNote:
       "Owner's real measurements over 22'849 km, electricity and petrol use according to the route mix, recorded with the myOpel app. Electricity: meter reading x tariff. Petrol: receipts.",
     rangeElectric: 'electric (WLTP)',
+    rangeElectricShort: 'electric',
     extrasTitle: 'More assumptions (optional)',
     extrasHint: 'Off by default. Changes this vehicle only.',
     chargingStops: 'Charging stops',
@@ -258,7 +264,8 @@ export const translations: Record<Lang, TranslationShape> = {
     estimated: 'Calculated',
     opelCheaper: 'Reference car cheaper',
     rivalCheaper: 'Compared car cheaper',
-    pickPrompt: 'Select a vehicle below',
+    pickPrompt: 'Which car do you want to compare?',
+    pickHint: 'An electric car or plug-in hybrid from the list below.',
     charging: 'Charging',
     chargingAlwaysHome: 'Charging: always at home',
     home: 'Home',
