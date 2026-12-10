@@ -110,7 +110,7 @@ for (let s = 0; s * ROWS < entries.length; s++) {
       try { img = await sharp(await client.download(cand.thumb)).resize(TW, TH, { fit: 'contain', background: '#eee' }).png().toBuffer() } catch { continue }
       const x = LW + c * (TW + 10)
       layers.push({ input: img, top: y, left: x })
-      layers.push({ input: Buffer.from(`<svg width="${TW}" height="24"><rect width="${TW}" height="24" fill="#000" opacity="0.65"/><text x="6" y="17" fill="#fff" font-family="Helvetica" font-size="13">${'ABCD'[c]} · ${esc(cand.title.slice(5, 52))}</text></svg>`), top: y + TH, left: x })
+      layers.push({ input: Buffer.from(`<svg width="${TW}" height="24"><rect width="${TW}" height="24" fill="#000" opacity="0.65"/><text x="6" y="17" fill="#fff" font-family="Helvetica" font-size="13">${'ABCDEFGHIJ'[c]} · ${esc(cand.title.slice(5, 52))}</text></svg>`), top: y + TH, left: x })
     }
   }
   const file = path.join(OUT, `sheet-${String(s + 1).padStart(2, '0')}.png`)

@@ -2044,6 +2044,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 82,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/smart-eq-fortwo-176-kwh.webp',
   },
   {
     id: 'mercedes-benz-cla-250-eq-technology-85-kwh-2025',
@@ -2067,6 +2068,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 272,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-cla-250-eq-technology-85-kwh-2025.webp',
   },
   {
     id: 'bmw-i3-120-ah-422-kwh',
@@ -2882,6 +2884,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 272,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/smart-1-pro-premium.webp',
   },
   {
     id: 'tesla-model-s-dual-motor-100-kwh',
@@ -3097,6 +3100,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 8,
     source: 'piehler-2026',
+    image: '/cars/volkswagen-golf-15-ehybrid-gte-viii-facelift-2025.webp',
   },
   {
     id: 'mercedes-benz-eqs-450-v297',
@@ -3144,6 +3148,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 136,
     co2WltpGkm: 49,
     source: 'piehler-2026',
+    image: '/cars/toyota-prius-iii-plug-in-hybrid-2012-gen-1.webp',
   },
   {
     id: 'volvo-ex30-twin-motor-performance-69-kwh',
@@ -3191,6 +3196,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 8,
     source: 'piehler-2026',
+    image: '/cars/audi-a3-sportback-40-tfsi-e-8y-facelift-2025.webp',
   },
   {
     id: 'cupra-leon-15-e-hybrid-facelift-2025',
@@ -3814,6 +3820,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 517,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/byd-tang-ev-awd-864-kwh.webp',
   },
   {
     id: 'bmw-225xe-active-tourer-u06',
@@ -4533,6 +4540,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 204,
     co2WltpGkm: 0.0,
     source: 'piehler-2026',
+    image: '/cars/mercedes-benz-eqv-300-lang-90-kwh.webp',
   },
   {
     id: 'bmw-225xe-active-tourer-f45-gen-1',
@@ -4772,6 +4780,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 265,
     co2WltpGkm: 37,
     source: 'piehler-2026',
+    image: '/cars/hyundai-santa-fe-16-t-gdi-phev-4wd.webp',
   },
   {
     id: 'jeep-compass-4xe',
@@ -4963,6 +4972,7 @@ export const vehicles: Vehicle[] = [
     powerPs: 224,
     co2WltpGkm: 46,
     source: 'piehler-2026',
+    image: '/cars/mitsubishi-outlander-phev-2013-2021-gen-1.webp',
   },
   {
     id: 'land-rover-discovery-sport-p300e',

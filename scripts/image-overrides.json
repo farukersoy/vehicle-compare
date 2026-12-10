@@ -24,13 +24,19 @@
   "volkswagen-id4-gtx-4motion": "File:Volkswagen ID.4 GTX IMG 5304.jpg",
   "tesla-model-3-standard-range-rwd-60-kwh": "File:Tesla Model 3 (2023) Autofrühling Ulm IMG 9282.jpg",
   "mercedes-benz-eqc-400-4matic-n293": "File:Mercedes-Benz EQC 400 4MATIC AMG Line (N 293) – f 02042021.jpg",
-  "hyundai-santa-fe-16-t-gdi-phev-4wd": "skip",
+  "hyundai-santa-fe-16-t-gdi-phev-4wd": "File:2022 Hyundai Santa Fe SEL AWD, front left, 03-24-2023.jpg",
   "mercedes-benz-e-300-e-w214": "File:Mercedes-Benz W214 1X7A1841.jpg",
-  "mitsubishi-outlander-phev-2013-2021-gen-1": "skip",
-  "smart-eq-fortwo-176-kwh": "skip",
+  "mitsubishi-outlander-phev-2013-2021-gen-1": "File:Mitsubishi Outlander PHEV G Safety Package 0381 01.JPG",
+  "smart-eq-fortwo-176-kwh": {
+    "file": "File:2016 Smart Fortwo Passion Automatic 1.0 Front.jpg",
+    "type": "similar"
+  },
   "volkswagen-golf-gte-vii-gen-1": "File:Volkswagen Golf GTE (C6 WKO) - 7 June 2026.jpg",
   "volvo-xc90-recharge-t8-awd": "File:Osaka Mobility Show 2023 (65) - Volvo XC90 RECHARGE Ultimate T8 AWD plug-in hybrid (5LA-LB420XCP2A).jpg",
-  "byd-tang-ev-awd-864-kwh": "skip",
+  "byd-tang-ev-awd-864-kwh": {
+    "file": "File:BYD Tang DM-p front quarter trimmed 2.jpg",
+    "type": "similar"
+  },
   "hyundai-ioniq-elektro-28-383-kwh": "File:2020 Hyundai Ioniq Premium SE EV facelift Front.jpg",
   "volkswagen-xl1": "File:2015 Volkswagen XL1 Front.jpg",
   "mitsubishi-i-miev-citroen-c-zero-peugeot-ion": "File:2010 Mitsubishi i-MiEV (GA MY10) hatchback (2015-11-11) 01.jpg",
@@ -76,5 +82,26 @@
   "jeep-wrangler-unlimited-4xe": "File:Jeep Wrangler Unlimited (JL) PHEV IMG 5808.jpg",
   "ferrari-sf90-stradale-spider": "File:2022 Ferrari SF90 Stradale, red - front left.jpg",
   "byd-seal-u-dm-i-boost-design": "File:BYD Seal U DM-i GIMS 2024 1X7A2192.jpg",
-  "tesla-roadster-2008-gen-1": "File:特斯拉Roadster HK.jpg"
+  "tesla-roadster-2008-gen-1": "File:特斯拉Roadster HK.jpg",
+  "smart-1-pro-premium": "File:Smart Hashtag 1 IMG 7328.jpg",
+  "toyota-prius-iii-plug-in-hybrid-2012-gen-1": {
+    "file": "File:2009 Toyota Prius (ZVW30R) liftback (2011-12-06) 01.jpg",
+    "type": "similar"
+  },
+  "audi-a3-sportback-40-tfsi-e-8y-facelift-2025": {
+    "file": "File:Audi A3 Sportback 35 TFSI (8Y) – f 02042021.jpg",
+    "type": "similar"
+  },
+  "mercedes-benz-cla-250-eq-technology-85-kwh-2025": {
+    "file": "File:Mercedes-Benz CLA 220 4MATIC AMG Line (C 178) – f 11052026.jpg",
+    "type": "similar"
+  },
+  "mercedes-benz-eqv-300-lang-90-kwh": {
+    "file": "File:Mercedes-Benz V 250 BlueTEC Edition 1 Lang (V 447) – Frontansicht, 18. Oktober 2015, Ratingen.jpg",
+    "type": "similar"
+  },
+  "volkswagen-golf-15-ehybrid-gte-viii-facelift-2025": {
+    "file": "File:Volkswagen Golf VIII GTE 1X7A0306.jpg",
+    "type": "similar"
+  }
 }

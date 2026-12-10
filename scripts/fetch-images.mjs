@@ -22,7 +22,9 @@
  * scripts/model-aliases.json. Requires
  * WIKIMEDIA_CONTACT (env or .env.local) – it goes into the User-Agent as
  * Wikimedia's API etiquette asks. Decisions: scripts/image-overrides.json
- * { "<id>": "File:Exact name.jpg" | "skip" }.
+ * { "<id>": "File:Exact name.jpg" | { "file": "File:…", "type": "similar" } | "skip" }.
+ * Credit types: "exact" (this model), "similar" (a similar model of the same brand and model
+ * family, shown with the "Symbolbild" label), "ai" (AI illustration, scripts/generate-symbolbild.mjs).
  */
 
 import fs from 'node:fs/promises'
@@ -232,13 +234,14 @@ for (const [i, v] of todo.entries()) {
       log(`${label}: skipped (override)`)
       continue
     }
-    if (typeof override === 'string' && override.startsWith('File:')) {
-      const file = await fileByTitle(override)
+    const overrideFile = typeof override === 'string' ? override : override?.file
+    if (typeof overrideFile === 'string' && overrideFile.startsWith('File:')) {
+      const file = await fileByTitle(overrideFile)
       const license = file && checkLicense(file.meta)
       if (!file) results.push({ v, status: 'not-found', note: `override file not found: ${override}` })
       else if (!license.ok) results.push({ v, status: 'not-found', note: `override rejected: ${license.reason}` })
-      else results.push({ v, status: 'found', chosen: { file, license, author: authorOf(file.meta), source: 'override', score: 0, why: ['override'] }, alternatives: [] })
-      log(`${label}: override ${override} → ${results.at(-1).status}`)
+      else results.push({ v, status: 'found', chosen: { file, license, author: authorOf(file.meta), source: 'override', score: 0, why: ['override'], type: override?.type === 'similar' ? 'similar' : 'exact' }, alternatives: [] })
+      log(`${label}: override ${overrideFile}${override?.type === 'similar' ? ' (similar model)' : ''} → ${results.at(-1).status}`)
       continue
     }
 
@@ -304,6 +307,7 @@ async function backupOldFiles(v) {
 function upsertCredit(vehicleId, c) {
   const entry = {
     vehicleId,
+    type: c.type ?? 'exact',
     fileTitle: c.file.title,
     author: c.author || 'unknown (see source page)',
     licenseName: c.license.name,
@@ -391,7 +395,7 @@ async function reviewHtml(rs) {
         <strong>Current</strong>
         <code>${h(src ? src.replace(/^\.\.\//, '') : v.image ?? '—')}</code>
         <span class="muted">${credit
-          ? credit.type === 'ai-generated' ? h(credit.author) : `${h(credit.fileTitle)} · ${h(credit.licenseName)}`
+          ? credit.type === 'ai' ? h(credit.author) : `${h(credit.fileTitle)} · ${h(credit.licenseName)}`
           : 'no credit recorded'}</span>
       </figcaption>
     </figure>`

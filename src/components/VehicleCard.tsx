@@ -9,7 +9,7 @@ import type { Extras, ExtrasResult } from '@/lib/extras'
 import { Vehicle, CostResult, Settings } from '@/types'
 import { fmt2, fmtCO2, fmtCH } from '@/lib/calculations'
 import { Translation } from '@/lib/i18n'
-import { isAiImage } from '@/lib/photo-credits'
+import { imageKind } from '@/lib/photo-credits'
 
 // Shared soft card shadow (ink-tinted, very low opacity)
 export const CARD_SHADOW =
@@ -135,10 +135,16 @@ export function LargeVehicleCard({
               {cheaperBadgeLabel}
             </span>
           )}
-          {/* AI-generated image: subtle caption bottom-right, clear of the top-left "cheaper" badge
-              (type pill and range badge sit above the image box). */}
-          {vehicle.image && isAiImage(vehicle.id) && (
+          {/* Not this exact model (AI illustration or a similar model): subtle "Symbolbild" caption
+              bottom-right, clear of the top-left "cheaper" badge. A similar model adds a tooltip. */}
+          {vehicle.image && imageKind(vehicle.id) === 'ai' && (
             <span className="absolute bottom-1.5 right-2 z-10 px-1.5 rounded bg-surface/80 text-[12px] leading-5 text-muted pointer-events-none">
+              {t.illustration}
+            </span>
+          )}
+          {vehicle.image && imageKind(vehicle.id) === 'similar' && (
+            <span title={t.similarModel} aria-label={`${t.illustration} – ${t.similarModel}`}
+                  className="absolute bottom-1.5 right-2 z-10 px-1.5 rounded bg-surface/80 text-[12px] leading-5 text-muted cursor-help">
               {t.illustration}
             </span>
           )}

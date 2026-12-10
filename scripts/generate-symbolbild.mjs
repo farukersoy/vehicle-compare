@@ -12,7 +12,7 @@
  * Model: GEMINI_IMAGE_MODEL (default gemini-2.5-flash-image).
  *
  * Each result is normalised to 800×500 WebP (scripts/lib/normalize.mjs), `image` is set in
- * vehicles.ts and an { type: 'ai-generated' } credit is added, so the UI shows "Symbolbild".
+ * vehicles.ts and an { type: 'ai' } credit is added, so the UI shows "Symbolbild".
  * Generation / years per vehicle: scripts/photo-search-map.json → "gen".
  */
 
@@ -67,7 +67,7 @@ for (const v of todo) {
     await fs.writeFile(path.join(PATHS.cars, `${v.id}.webp`), webp)
     text = setField(text, v.id, 'image', jsString(`/cars/${v.id}.webp`))
     const i = credits.findIndex((c) => c.vehicleId === v.id)
-    const credit = { vehicleId: v.id, type: 'ai-generated', author: 'Google Gemini (KI-generiert)' }
+    const credit = { vehicleId: v.id, type: 'ai', author: 'Google Gemini (KI-generiert)' }
     if (i >= 0) credits[i] = credit; else credits.push(credit)
     done.push(v.id)
     console.log(`ok   ${v.id}`)

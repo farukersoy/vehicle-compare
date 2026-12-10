@@ -77,6 +77,7 @@ const DE: Section[] = [
   ] },
   { h: 'Fotos', p: [
     'Echte Fotos von Wikimedia Commons oder KI-generierte Illustrationen (Symbolbild).',
+    'Fehlt ein Foto des genauen Modells, zeigen wir ein ähnliches Modell derselben Marke und Baureihe. Es ist als Symbolbild markiert.',
     'Details stehen bei den Bildnachweisen.',
   ] },
   { h: 'Marken und Logos', p: [
@@ -145,6 +146,7 @@ const EN: Section[] = [
   ] },
   { h: 'Photos', p: [
     'Real photos from Wikimedia Commons or AI-generated illustrations (Symbolbild).',
+    'Where no photo of the exact model exists, we show a similar model of the same brand and model family. It is marked as an illustration (Symbolbild).',
     'See the image credits for details.',
   ] },
   { h: 'Brands and logos', p: [

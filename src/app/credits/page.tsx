@@ -43,6 +43,10 @@ export default function CreditsPage() {
           Hintergrund gesetzt. Photos from Wikimedia Commons, cropped, resized and placed on a white
           background for this site.
         </p>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted-page">
+          Einige Fotos zeigen ein ähnliches Modell derselben Marke und Baureihe (Symbolbild). Some photos
+          show a similar model of the same brand and model family (illustration).
+        </p>
 
         {rows.length === 0 ? (
           <p className="mt-8 text-[15px] text-muted-page">
@@ -54,6 +58,9 @@ export default function CreditsPage() {
               <li key={c.vehicleId} className="rounded-xl border border-border bg-surface p-4 text-sm">
                 <p className="font-display font-semibold text-[15px] text-ink">
                   {c.name}
+                  {c.type === 'similar' && (
+                    <span className="ml-2 font-sans font-normal text-[13px] text-muted">Ähnliches Modell · Similar model (Symbolbild)</span>
+                  )}
                 </p>
                 <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted">
                   <dt>Autor · Author</dt>

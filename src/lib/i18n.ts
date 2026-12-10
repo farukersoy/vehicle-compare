@@ -96,6 +96,8 @@ export interface TranslationShape {
   imageCredits: string
   /** Caption on AI-generated vehicle images. */
   illustration: string
+  /** Tooltip / credit line for a photo of a similar model (shown with the "Symbolbild" label). */
+  similarModel: string
   loadMore: string
   showLess: string
   typeLabels: { BEV: string; PHEV: string; HEV: string }
@@ -188,6 +190,7 @@ export const translations: Record<Lang, TranslationShape> = {
     per100km: 'pro 100 km',
     imageCredits: 'Bildnachweise',
     illustration: 'Symbolbild',
+    similarModel: 'Ähnliches Modell',
     loadMore: 'Mehr anzeigen',
     showLess: 'Weniger anzeigen',
     typeLabels: { BEV: 'Elektrisch', PHEV: 'Plug-in-Hybrid', HEV: 'Vollhybrid' },
@@ -278,6 +281,7 @@ export const translations: Record<Lang, TranslationShape> = {
     per100km: 'per 100 km',
     imageCredits: 'Image credits',
     illustration: 'Illustration',
+    similarModel: 'Similar model',
     loadMore: 'Show more',
     showLess: 'Show less',
     typeLabels: { BEV: 'Electric', PHEV: 'Plug-in Hybrid', HEV: 'Full Hybrid' },

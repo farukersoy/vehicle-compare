@@ -163,11 +163,15 @@
   "smart-1-pro-premium": {
     "wiki": [
       "en:Smart #1",
-      "de:Smart #1"
+      "de:Smart #1",
+      "fr:Smart #1"
     ],
     "cats": [
-      "Smart #1",
-      "Smart 1"
+      "Smart #1 (HX11)",
+      "Smart Hashtag 1",
+      "Smart -1",
+      "smart 1 (HX11)",
+      "Smart #1 Brabus"
     ],
     "gen": "HX11, ab 2022"
   },
@@ -185,13 +189,14 @@
   },
   "toyota-prius-iii-plug-in-hybrid-2012-gen-1": {
     "wiki": [
-      "en:Toyota Prius Plug-in Hybrid",
-      "de:Toyota Prius Plug-in Hybrid"
+      "de:Toyota Prius III",
+      "en:Toyota Prius (XW30)"
     ],
     "cats": [
       "Toyota Prius Plug-in Hybrid (ZVW35)",
       "Toyota Prius PHV (ZVW35)",
-      "Toyota Prius Plug-in Hybrid"
+      "Toyota Prius (XW30)",
+      "Toyota Prius III"
     ],
     "gen": "ZVW35, 2012–2016"
   },
@@ -525,12 +530,12 @@
   },
   "hyundai-santa-fe-16-t-gdi-phev-4wd": {
     "wiki": [
-      "en:Hyundai Santa Fe",
-      "de:Hyundai Santa Fe"
+      "de:Hyundai Santa Fe TM"
     ],
     "cats": [
-      "Hyundai Santa Fe (MX5)",
       "Hyundai Santa Fe (TM) facelift",
+      "Hyundai Santa Fe (TM)",
+      "Hyundai Santa Fe TM PHEV",
       "Hyundai Santa Fe Plug-in Hybrid"
     ]
   },
@@ -577,13 +582,15 @@
   },
   "mitsubishi-outlander-phev-2013-2021-gen-1": {
     "wiki": [
-      "en:Mitsubishi Outlander (third generation)",
-      "de:Mitsubishi Outlander III"
+      "en:Mitsubishi Outlander PHEV",
+      "de:Mitsubishi Outlander PHEV"
     ],
     "cats": [
-      "Mitsubishi Outlander PHEV",
-      "Mitsubishi Outlander III",
-      "Mitsubishi Outlander (third generation)"
+      "Mitsubishi Outlander PHEV (GG2W)",
+      "Mitsubishi Outlander PHEV (2015)",
+      "Mitsubishi Outlander (2015)",
+      "Mitsubishi Outlander III facelift",
+      "Mitsubishi Outlander PHEV"
     ],
     "gen": "3. Generation, 2013–2021"
   },
