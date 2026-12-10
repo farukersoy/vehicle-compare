@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Wordmark from '@/components/Wordmark'
 import { BRAND } from '@/lib/i18n'
-import { vehicles } from '@/data/vehicles'
+import { visibleVehicles as vehicles } from '@/data/vehicles'
 import { photoCredits, isAiCredit, type CommonsCredit } from '@/lib/photo-credits'
 
 export const metadata: Metadata = {
@@ -18,11 +18,11 @@ const nameOf = (id: string) => {
 
 export default function CreditsPage() {
   const rows = photoCredits
-    .filter((c): c is CommonsCredit => !isAiCredit(c))
+    .filter((c): c is CommonsCredit => !isAiCredit(c) && byId.has(c.vehicleId))
     .map((c) => ({ ...c, name: nameOf(c.vehicleId) }))
     .sort((a, b) => a.name.localeCompare(b.name))
   const aiRows = photoCredits
-    .filter(isAiCredit)
+    .filter((c) => isAiCredit(c) && byId.has(c.vehicleId))
     .map((c) => ({ ...c, name: nameOf(c.vehicleId) }))
     .sort((a, b) => a.name.localeCompare(b.name))
 

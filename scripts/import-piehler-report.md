@@ -1,16 +1,18 @@
 # Import report – client sheet 2026
 
-- Mode: **dry run** · 2026-12-09 23:03
+- Mode: **APPLY** · 2026-12-10 00:10
 - Input: `data/piehler/214 Fahrzeuge_2026.csv` · 214 data rows
-- Dataset before: 80 vehicles (incl. reference) · new: **145** · after: 225
-- Matches with existing vehicles (kept, not overwritten): 68 · of these > 10 % different: 40
-- Skipped: 1 · validation notes: 3
+- Dataset before: 80 vehicles (incl. reference) · new: **143** · after: 223
+- Matches with existing vehicles (values overwritten from the sheet, id/photo kept): 68 · of these > 10 % different: 40
+- Existing vehicles not in the sheet → `hidden: true`: **11**
+- Visible in the picker after import: **211** (+ reference)
+- Skipped: 3 · validation notes: 0
 - New brands: Smart, BYD, MG, Lucid, Jeep, GWM, Fisker, Suzuki, DS, Lynk & Co, McLaren, Ferrari, Bentley, Lamborghini
 - Costs from the sheet are NOT imported; the app recalculates with its own prices.
 
-## Existing vs CSV (existing kept)
+## Existing vs CSV (CSV values written, id/photo kept)
 
-| CSV | CSV name | existing id | kWh existing | kWh CSV | L existing | L CSV | > 10 % |
+| CSV | CSV name | existing id | kWh old | kWh CSV | L old | L CSV | > 10 % |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Rang 10 (line 11) | Fiat 500e (42 kWh) | fiat-500e-42-kwh | 15.3 | 16.25 | 0 | 0 |  |
 | Rang 22 (line 23) | Citroën ë-C3 (44 kWh) | citroen-e-c3 | 15.8 | 18.1 | 0 | 0 | ⚠ kWh 13 % |
@@ -85,11 +87,7 @@
 
 Reported only, nothing fixed. Rows marked "not imported" are left out.
 
-| CSV | vehicle | note |
-| --- | --- | --- |
-| Rang 99 (line 100) | Mercedes-Benz C 300 de (W206, Diesel) | diesel PHEV – the app prices fuel as petrol (CHF/L) |
-| Rang 110 (line 111) | BMW i3 REx (Range Extender) | WLTP range 225 km outside 10–150 km (PHEV) |
-| Rang 122 (line 123) | Mercedes-Benz E 300 de (W214, Diesel) | diesel PHEV – the app prices fuel as petrol (CHF/L) |
+_none_
 
 ## New vehicles
 
@@ -159,7 +157,6 @@ Reported only, nothing fixed. Rows marked "not imported" are left out.
 | Rang 92 (line 93) | volkswagen-passat-variant-15-ehybrid-b9-2025 | Volkswagen | Passat Variant 1.5 eHybrid (B9, 2025) | PHEV | 14.6 | 1.92 | 19.7 | 133 | hatchback |  |
 | Rang 93 (line 94) | skoda-superb-combi-15-tsi-iv-gen-4-2025 | Skoda | Superb Combi 1.5 TSI iV (Gen 4, 2025) | PHEV | 14.55 | 1.95 | 19.7 | 135 | hatchback |  |
 | Rang 96 (line 97) | bmw-i7-xdrive60-g70 | BMW | i7 xDrive60 (G70) | BEV | 22.9 | 0 | 101.7 | 625 | sedan |  |
-| Rang 99 (line 100) | mercedes-benz-c-300-de-w206-diesel | Mercedes-Benz | C 300 de (W206, Diesel) | PHEV | 15.35 | 1.95 | 19.5 | 109 | sedan |  |
 | Rang 101 (line 102) | fisker-ocean-extreme-113-kwh | Fisker | Ocean Extreme (113 kWh) | BEV | 23.4 | 0 | 106 | 707 | hatchback (default – check) |  |
 | Rang 102 (line 103) | mercedes-benz-cla-250-e-coupe | Mercedes-Benz | CLA 250 e Coupé | PHEV | 12.4 | 2.45 | 11.5 | 79 | sedan |  |
 | Rang 103 (line 104) | audi-e-tron-gt-quattro | Audi | e-tron GT quattro | BEV | 23.5 | 0 | 83.7 | 488 | hatchback (default – check) |  |
@@ -177,7 +174,6 @@ Reported only, nothing fixed. Rows marked "not imported" are left out.
 | Rang 119 (line 120) | mercedes-benz-eqc-400-4matic-n293 | Mercedes-Benz | EQC 400 4MATIC (N293) | BEV | 24.9 | 0 | 80 | 417 | suv |  |
 | Rang 120 (line 121) | cupra-leon-14-e-hybrid | Cupra | Leon 1.4 e-Hybrid | PHEV | 12.25 | 2.75 | 10.4 | 61 | hatchback |  |
 | Rang 121 (line 122) | cupra-terramar-15-e-hybrid-2025 | Cupra | Terramar 1.5 e-Hybrid (2025) | PHEV | 15.9 | 2.18 | 19.7 | 121 | suv |  |
-| Rang 122 (line 123) | mercedes-benz-e-300-de-w214-diesel | Mercedes-Benz | E 300 de (W214, Diesel) | PHEV | 16.15 | 2.15 | 19.5 | 105 | sedan |  |
 | Rang 124 (line 125) | byd-tang-ev-awd-864-kwh | BYD | Tang EV AWD (86.4 kWh) | BEV | 25.4 | 0 | 86.4 | 400 | large-suv |  |
 | Rang 125 (line 126) | bmw-225xe-active-tourer-u06 | BMW | 225xe Active Tourer (U06) | PHEV | 14.1 | 2.55 | 14.2 | 92 | hatchback |  |
 | Rang 126 (line 127) | peugeot-308-hybrid-180-225 | Peugeot | 308 Hybrid 180 / 225 | PHEV | 12.35 | 2.85 | 10.8 | 60 | hatchback |  |
@@ -241,11 +237,29 @@ Reported only, nothing fixed. Rows marked "not imported" are left out.
 | Rang 213 (line 214) | lamborghini-urus-se | Lamborghini | Urus SE | PHEV | 22.5 | 5.45 | 21.8 | 60 | large-suv |  |
 | Rang 214 (line 215) | bmw-xm-g09 | BMW | XM (G09) | PHEV | 23.8 | 5.5 | 25.7 | 88 | hatchback (default – check) |  |
 
+## Hidden (not in the sheet, kept in vehicles.ts with `hidden: true`)
+
+| id | brand | model | type |
+| --- | --- | --- | --- |
+| audi-q4-e-tron-40 | Audi | Q4 e-tron 40 | BEV |
+| citroen-c5-aircross-plug-in-hybrid | Citroën | C5 Aircross Plug-in-Hybrid | PHEV |
+| cupra-born-77-kwh | Cupra | Born (77 kWh) | BEV |
+| cupra-formentor-vz-e-hybrid | Cupra | Formentor VZ e-Hybrid | PHEV |
+| cupra-tavascan-vz-awd | Cupra | Tavascan VZ AWD | BEV |
+| dacia-spring-electric-65 | Dacia | Spring Electric 65 | BEV |
+| dacia-spring-electric-45 | Dacia | Spring Electric 45 | BEV |
+| fiat-600e | Fiat | 600e | BEV |
+| ford-mustang-mach-e-awd | Ford | Mustang Mach-E AWD | BEV |
+| ford-explorer-electric | Ford | Explorer Electric | BEV |
+| mini-countryman-se-all4 | Mini | Countryman SE ALL4 | BEV |
+
 ## Skipped
 
 | CSV | vehicle | reason |
 | --- | --- | --- |
 | Rang 69 (line 70) | Opel Grandland X Hybrid4 (Ref.) | reference vehicle – already in the app |
+| Rang 99 (line 100) | Mercedes-Benz C 300 de (W206, Diesel) | diesel PHEV – the app prices fuel as petrol (CHF/L), excluded |
+| Rang 122 (line 123) | Mercedes-Benz E 300 de (W214, Diesel) | diesel PHEV – the app prices fuel as petrol (CHF/L), excluded |
 
 ## Per brand
 
@@ -277,7 +291,7 @@ Reported only, nothing fixed. Rows marked "not imported" are left out.
 | Lynk & Co | 0 | 1 | 1 |
 | Mazda | 2 | 1 | 3 |
 | McLaren | 0 | 1 | 1 |
-| Mercedes-Benz | 3 | 14 | 17 |
+| Mercedes-Benz | 3 | 12 | 15 |
 | MG | 0 | 4 | 4 |
 | Mini | 2 | 1 | 3 |
 | Mitsubishi | 3 | 2 | 5 |

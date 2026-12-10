@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { vehicles, REFERENCE_VEHICLE_ID } from '@/data/vehicles'
+import { visibleVehicles as vehicles, REFERENCE_VEHICLE_ID } from '@/data/vehicles'
 import { calculateCost, DEFAULT_SETTINGS } from '@/lib/calculations'
 import { CostResult, Settings, Vehicle } from '@/types'
 import { BRAND, Lang, translations } from '@/lib/i18n'

@@ -14,3 +14,6 @@ next-env.d.ts
 scripts/.cache/
 scripts/backup/
 scripts/image-review.html
+
+# client data (not committed)
+data/piehler/

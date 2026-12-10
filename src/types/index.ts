@@ -44,6 +44,8 @@ export interface Vehicle {
   co2WltpGkm?: number
   /** Data origin of an imported entry. */
   source?: 'piehler-2026'
+  /** Not in the client's 2026 sheet: kept in the data, but not shown or selectable. */
+  hidden?: boolean
   /** Owner's real billing figures — display only, never used in calculateCost. */
   invoice?: VehicleInvoice
 }

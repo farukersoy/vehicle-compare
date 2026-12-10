@@ -24,6 +24,7 @@ interface Section { h: string; p: string[] }
 const DE: Section[] = [
   { h: 'Referenzfahrzeug', p: [
     `Ein Opel Grandland X Hybrid4 (2021). Der Halter hat ${km} km gemessen.`,
+    'Die Werte des Opel sind gemessen: Stromzähler und Tankbelege. Er ist das einzige gemessene Fahrzeug.',
     translations.de.referenceDataNote,
     `Seine Durchschnittspreise: CHF ${home}/kWh Strom und CHF ${fuel}/L Benzin.`,
   ] },
@@ -41,15 +42,18 @@ const DE: Section[] = [
     'Das Referenzfahrzeug wird immer mit Laden zu Hause gerechnet.',
   ] },
   { h: 'Woher die Vergleichswerte stammen', p: [
-    'Die Verbrauchswerte der Vergleichsfahrzeuge stammen aus der Berechnungstabelle des Fahrzeughalters (2026) und aus einer KI-gestützten Abfrage mit Google Gemini.',
-    'Es sind keine unabhängigen Tests.',
-    '«Gemessen» heisst: so aus dieser Abfrage übernommen. «Geschätzt» heisst: angenähert.',
+    'Einzige Quelle: Berechnungsblatt des Auftraggebers 2026.',
+    'Es sind keine unabhängigen Tests und keine eigenen Messungen.',
+    'Elektroautos: Strom ab Zähler. Darin ist ein Zuschlag für die Topografie enthalten.',
+    'Plug-in-Hybride: Strom und Benzin sind abgeleitete Werte, nicht gemessen.',
+    'Deshalb steht bei allen Vergleichsfahrzeugen «Berechnet». Nur der Opel ist gemessen.',
+    'Diesel-Plug-in-Hybride fehlen. Die Seite rechnet Treibstoff zum Benzinpreis.',
   ] },
-  { h: 'Eigene Preise statt Tabellenpreise', p: [
-    'Aus der Berechnungstabelle übernehmen wir nur den Verbrauch (kWh und Liter pro 100 km).',
-    'Die Tabelle rechnet mit einem eigenen Preismix: 85 % Laden zu Hause, 15 % Schnellladen, Benzin CHF 1.7055/L. Dazu kommt ein Zuschlag für die Topografie.',
+  { h: 'Eigene Preise statt Preise aus dem Blatt', p: [
+    'Aus dem Berechnungsblatt übernehmen wir nur den Verbrauch (kWh und Liter pro 100 km).',
+    'Das Blatt rechnet mit einem eigenen Preismix: 85 % Laden zu Hause, 15 % Schnellladen, Benzin CHF 1.7055/L.',
     `Diese Seite rechnet alle Kosten neu, mit einer Preisbasis für alle (CHF ${home}/kWh, CHF ${pub}/kWh, CHF ${fuel}/L).`,
-    'Deshalb weichen die Kosten leicht von der Tabelle ab.',
+    'Deshalb weichen die Kosten leicht vom Blatt ab.',
   ] },
   { h: 'Weitere Annahmen (optional)', p: [
     'Beim Vergleichsfahrzeug lassen sich Ladestopps und Standzeitkosten wählen. Standard: aus.',
@@ -65,9 +69,10 @@ const DE: Section[] = [
   ] },
   { h: 'Plug-in-Hybride', p: [
     'PHEV-Werte gelten für regelmässig geladene Fahrzeuge.',
+    'Sie sind abgeleitet, nicht gemessen.',
   ] },
   { h: 'Die grüne Reichweite', p: [
-    'Bei Elektroautos: Reichweite mit voller Batterie. Bei Plug-in-Hybriden: elektrische Reichweite nach WLTP.',
+    'Bei Elektroautos: Reichweite nach WLTP. Bei Plug-in-Hybriden: elektrische Reichweite nach WLTP.',
     `Beim Referenzfahrzeug: eine gemessene Fahrt von rund ${range} km, mit einer Ladung zu Hause und ohne Zwischenstopp.`,
   ] },
   { h: 'Fotos', p: [
@@ -87,6 +92,7 @@ const DE: Section[] = [
 const EN: Section[] = [
   { h: 'Reference car', p: [
     `An Opel Grandland X Hybrid4 (2021). The owner measured ${km} km.`,
+    'The Opel\'s values are measured: electricity meter and fuel receipts. It is the only measured car.',
     translations.en.referenceDataNote,
     `The owner's average prices: CHF ${home}/kWh electricity and CHF ${fuel}/L petrol.`,
   ] },
@@ -104,13 +110,16 @@ const EN: Section[] = [
     'The reference car is always calculated with home charging.',
   ] },
   { h: 'Where the comparison values come from', p: [
-    'The consumption values of the compared vehicles come from the owner\'s calculation sheet (2026) and from an AI-assisted query with Google Gemini.',
-    'They are not independent tests.',
-    '"Measured" means: taken from that query as stated. "Estimated" means: an approximation.',
+    'Single source: the client\'s calculation sheet 2026.',
+    'They are not independent tests and not our own measurements.',
+    'Electric cars: electricity at the meter. It includes a surcharge for topography.',
+    'Plug-in hybrids: electricity and petrol are derived values, not measured.',
+    'That is why every compared car says "Calculated". Only the Opel is measured.',
+    'Diesel plug-in hybrids are left out. The site prices fuel as petrol.',
   ] },
   { h: 'Our prices, not the sheet\'s prices', p: [
     'From the calculation sheet we take consumption only (kWh and litres per 100 km).',
-    'The sheet uses its own price mix: 85 % home charging, 15 % fast charging, petrol CHF 1.7055/L, plus a surcharge for topography.',
+    'The sheet uses its own price mix: 85 % home charging, 15 % fast charging, petrol CHF 1.7055/L.',
     `This site recalculates every cost with one price basis for all (CHF ${home}/kWh, CHF ${pub}/kWh, CHF ${fuel}/L).`,
     'That is why the costs differ slightly from the sheet.',
   ] },
@@ -128,9 +137,10 @@ const EN: Section[] = [
   ] },
   { h: 'Plug-in hybrids', p: [
     'PHEV values assume regularly charged vehicles.',
+    'They are derived, not measured.',
   ] },
   { h: 'The green range badge', p: [
-    'For electric cars: range with a full battery. For plug-in hybrids: electric range according to WLTP.',
+    'For electric cars: range according to WLTP. For plug-in hybrids: electric range according to WLTP.',
     `For the reference car: one measured trip of about ${range} km, with one charge at home and no stop.`,
   ] },
   { h: 'Photos', p: [

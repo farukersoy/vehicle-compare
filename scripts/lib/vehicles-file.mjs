@@ -46,6 +46,15 @@ export function setField(text, id, key, literal) {
   return text.slice(0, start) + next + text.slice(end)
 }
 
+/** Removes a top-level field of an entry (no-op if absent). */
+export function removeField(text, id, key) {
+  const range = entryRange(text, id)
+  if (!range) throw new Error(`Entry not found: ${id}`)
+  const [start, end] = range
+  const next = text.slice(start, end).replace(new RegExp(`\\n    ${key}:[^\\n]*(?=\\n)`), '')
+  return text.slice(0, start) + next + text.slice(end)
+}
+
 /** Reads a top-level field's raw literal (or undefined). */
 export function getFieldLiteral(text, id, key) {
   const range = entryRange(text, id)
@@ -67,7 +76,7 @@ const FIELD_ORDER = [
   'id', 'model', 'brand', 'brandDomain', 'brandColor', 'image', 'type', 'segment', 'silhouette',
   'electricKwh100km', 'fuelL100km', 'co2DirectGkm', 'dataQuality', 'sourceNote',
   'rangeKm', 'tankLiters', 'usableBatteryKwh',
-  'weightKg', 'topographyKwh', 'powerKw', 'powerPs', 'co2WltpGkm', 'source',
+  'weightKg', 'topographyKwh', 'powerKw', 'powerPs', 'co2WltpGkm', 'source', 'hidden',
 ]
 
 export function renderEntry(v) {

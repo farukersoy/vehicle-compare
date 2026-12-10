@@ -14,8 +14,13 @@
  * the app; the site recalculates every cost with its own prices. The cost columns are used here
  * only for the internal consistency check (Kosten/100 km × 228.49 ≈ Gesamtkosten).
  *
- * Existing vehicles always win: they are never overwritten. Matches are listed in the report
- * with a value comparison (differences > 10 % flagged).
+ * Replace mode (the sheet is the ONLY data source):
+ *  - matched existing vehicles: consumption, battery, weight, range, CO₂ and power are overwritten
+ *    with the sheet's values; id, name, photo and credits are kept;
+ *  - new vehicles are appended;
+ *  - existing vehicles that are not in the sheet get `hidden: true` (kept, not deleted, filtered
+ *    out of the picker) and are listed in the report;
+ *  - the Opel reference (measured by the owner) is never touched.
  *
  * Report: printed and saved to scripts/import-piehler-report.md.
  */
@@ -26,7 +31,7 @@ import {
   PATHS, p, parseArgs, loadTsModule, slugify, vehicleKey, mdTable, timestamp,
 } from './lib/common.mjs'
 import { classify } from './lib/classify.mjs'
-import { appendEntries, renderEntry } from './lib/vehicles-file.mjs'
+import { appendEntries, renderEntry, setField, removeField, jsNumber, jsString } from './lib/vehicles-file.mjs'
 
 const args = parseArgs()
 const APPLY = !!args.apply
@@ -48,8 +53,12 @@ const DIFF_FLAG = 0.10
 const GRID_CO2 = 50          // g/kWh, only to fill co2DirectGkm like the existing entries
 const PETROL_CO2 = 2780      // g/L
 const SOURCE = 'piehler-2026'
-const SOURCE_NOTE = 'Berechnungstabelle des Fahrzeughalters, 2026 (Verbrauch ab Zähler)'
-const RANGE_LIMITS = { BEV: [80, 1000], PHEV: [10, 150] }
+const SOURCE_NOTE = {
+  BEV: 'Berechnungsblatt des Auftraggebers 2026 (Strom ab Zähler, inkl. Topografie-Zuschlag)',
+  PHEV: 'Berechnungsblatt des Auftraggebers 2026 (abgeleiteter Wert, nicht gemessen)',
+}
+// PHEV upper limit widened to 250 km for range-extender cars (BMW i3 REx: 225 km WLTP).
+const RANGE_LIMITS = { BEV: [80, 1000], PHEV: [10, 250] }
 const r1 = (n) => Math.round(n * 10) / 10
 
 const COLUMNS = [
@@ -182,6 +191,7 @@ function similarExisting(brand, model, type) {
 
 const seenNames = new Map()
 const seenIds = new Set(existing.map((v) => v.id))
+const matchedIds = new Map()
 
 for (const { line, cells } of rows) {
   const c = Object.fromEntries(COLUMNS.map((k, i) => [k, (cells[i] ?? '').trim()]))
@@ -191,6 +201,12 @@ for (const { line, cells } of rows) {
   if (cells.length !== 16) { warn(where, name, `${cells.length} columns, expected 16 – not imported`); continue }
   if (/\(Ref\.\)/i.test(name) || (/^opel grandland/i.test(name))) {
     report.skipped.push([where, name, 'reference vehicle – already in the app'])
+    continue
+  }
+
+  // Diesel PHEVs: the app prices fuel as petrol (CHF/L) → excluded.
+  if (/diesel/i.test(name)) {
+    report.skipped.push([where, name, 'diesel PHEV – the app prices fuel as petrol (CHF/L), excluded'])
     continue
   }
 
@@ -228,7 +244,6 @@ for (const { line, cells } of rows) {
   }
   const [rMin, rMax] = RANGE_LIMITS[type]
   if (range < rMin || range > rMax) warn(where, name, `WLTP range ${range} km outside ${rMin}–${rMax} km (${type})`)
-  if (/diesel/i.test(name)) warn(where, name, 'diesel PHEV – the app prices fuel as petrol (CHF/L)')
   if (n.kwh < 5 || n.kwh > 40) warn(where, name, `kWh/100 km ${n.kwh} outside 5–40`)
 
   const split = splitBrand(name)
@@ -236,39 +251,14 @@ for (const { line, cells } of rows) {
   const { brand, model } = split
   const brandInfo = BRANDS[brand]
 
-  // ── Existing vehicle? Existing always wins. ──
-  const match = findExisting(brand, model, type, n.battery)
-  if (match) {
-    const pct = (a, b) => (a === 0 && b === 0 ? 0 : Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b)))
-    const dK = pct(match.electricKwh100km, n.kwh)
-    const dF = pct(match.fuelL100km, n.fuel)
-    report.matches.push({
-      where, name, id: match.id,
-      exKwh: match.electricKwh100km, csvKwh: n.kwh, exFuel: match.fuelL100km, csvFuel: n.fuel,
-      flag: [dK > DIFF_FLAG ? `kWh ${(dK * 100).toFixed(0)} %` : '', dF > DIFF_FLAG ? `L ${(dF * 100).toFixed(0)} %` : '']
-        .filter(Boolean).join(', '),
-    })
-    continue
-  }
-
-  let id = slugify(`${brand} ${model}`)
-  if (seenIds.has(id)) { warn(where, name, `id ${id} already taken – suffixed with -2026`); id += '-2026' }
-  seenIds.add(id)
-
-  const cls = classify(brand, model)
   const fuel = type === 'BEV' ? 0 : n.fuel
-  const entry = {
-    id, model, brand,
-    brandDomain: brandInfo.domain,
-    brandColor: brandInfo.color,
-    type,
-    segment: cls.segment,
-    silhouette: cls.silhouette,
+  /** Fields taken from the sheet (also written onto matched existing vehicles). */
+  const data = {
     electricKwh100km: n.kwh,
     fuelL100km: fuel,
     co2DirectGkm: r1((n.kwh * GRID_CO2 + fuel * PETROL_CO2) / 100),
-    dataQuality: 'measured',
-    sourceNote: SOURCE_NOTE,
+    dataQuality: 'estimated',
+    sourceNote: SOURCE_NOTE[type],
     rangeKm: range || undefined,
     usableBatteryKwh: n.battery || undefined,
     weightKg: n.weight || undefined,
@@ -278,6 +268,42 @@ for (const { line, cells } of rows) {
     co2WltpGkm: co2Wltp,
     source: SOURCE,
   }
+
+  // ── Existing vehicle? Overwrite its values, keep id / name / photo. ──
+  const match = findExisting(brand, model, type, n.battery)
+  if (match && matchedIds.has(match.id)) {
+    warn(where, name, `matches ${match.id}, already overwritten by ${matchedIds.get(match.id)} – not imported`)
+    continue
+  }
+  if (match) {
+    matchedIds.set(match.id, where)
+    const pct = (a, b) => (a === 0 && b === 0 ? 0 : Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b)))
+    const dK = pct(match.electricKwh100km, n.kwh)
+    const dF = pct(match.fuelL100km, n.fuel)
+    report.matches.push({
+      where, name, id: match.id,
+      exKwh: match.electricKwh100km, csvKwh: n.kwh, exFuel: match.fuelL100km, csvFuel: n.fuel,
+      flag: [dK > DIFF_FLAG ? `kWh ${(dK * 100).toFixed(0)} %` : '', dF > DIFF_FLAG ? `L ${(dF * 100).toFixed(0)} %` : '']
+        .filter(Boolean).join(', '),
+      data,
+    })
+    continue
+  }
+
+  let id = slugify(`${brand} ${model}`)
+  if (seenIds.has(id)) { warn(where, name, `id ${id} already taken – suffixed with -2026`); id += '-2026' }
+  seenIds.add(id)
+
+  const cls = classify(brand, model)
+  const entry = {
+    id, model, brand,
+    brandDomain: brandInfo.domain,
+    brandColor: brandInfo.color,
+    type,
+    segment: cls.segment,
+    silhouette: cls.silhouette,
+    ...data,
+  }
   const similar = similarExisting(brand, model, type)
   report.newVehicles.push({ entry, where, rule: cls.rule, similar })
 }
@@ -285,6 +311,8 @@ for (const { line, cells } of rows) {
 // ─── Report ───────────────────────────────────────────────────────────────────
 
 const flagged = report.matches.filter((m) => m.flag)
+const toHide = existing.filter((v) => !v.isReference && !matchedIds.has(v.id))
+const visibleAfter = report.matches.length + report.newVehicles.length
 const perBrand = {}
 for (const v of existing) (perBrand[v.brand] ??= { before: 0, added: 0 }).before++
 for (const { entry } of report.newVehicles) (perBrand[entry.brand] ??= { before: 0, added: 0 }).added++
@@ -295,13 +323,15 @@ md.push('# Import report – client sheet 2026', '')
 md.push(`- Mode: **${APPLY ? 'APPLY' : 'dry run'}** · ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`)
 md.push(`- Input: \`${path.relative(p(), INPUT)}\` · ${report.rows} data rows`)
 md.push(`- Dataset before: ${existing.length} vehicles (incl. reference) · new: **${report.newVehicles.length}** · after: ${existing.length + report.newVehicles.length}`)
-md.push(`- Matches with existing vehicles (kept, not overwritten): ${report.matches.length} · of these > 10 % different: ${flagged.length}`)
+md.push(`- Matches with existing vehicles (values overwritten from the sheet, id/photo kept): ${report.matches.length} · of these > 10 % different: ${flagged.length}`)
+md.push(`- Existing vehicles not in the sheet → \`hidden: true\`: **${toHide.length}**`)
+md.push(`- Visible in the picker after import: **${visibleAfter}** (+ reference)`)
 md.push(`- Skipped: ${report.skipped.length} · validation notes: ${report.validation.length}`)
 md.push(`- New brands: ${newBrands.join(', ') || 'none'}`)
 md.push('- Costs from the sheet are NOT imported; the app recalculates with its own prices.', '')
 
-md.push('## Existing vs CSV (existing kept)', '')
-md.push(mdTable(['CSV', 'CSV name', 'existing id', 'kWh existing', 'kWh CSV', 'L existing', 'L CSV', '> 10 %'],
+md.push('## Existing vs CSV (CSV values written, id/photo kept)', '')
+md.push(mdTable(['CSV', 'CSV name', 'existing id', 'kWh old', 'kWh CSV', 'L old', 'L CSV', '> 10 %'],
   report.matches.map((m) => [m.where, m.name, m.id, m.exKwh, m.csvKwh, m.exFuel, m.csvFuel, m.flag ? `⚠ ${m.flag}` : ''])))
 
 md.push('## Validation notes', '', 'Reported only, nothing fixed. Rows marked "not imported" are left out.', '')
@@ -312,6 +342,9 @@ md.push(mdTable(['CSV', 'id', 'brand', 'model', 'type', 'kWh/100', 'L/100', 'bat
   report.newVehicles.map(({ entry: e, where, rule, similar }) => [where, e.id, e.brand, e.model, e.type,
     e.electricKwh100km, e.fuelL100km, e.usableBatteryKwh ?? '', e.rangeKm ?? '',
     `${e.silhouette}${rule === 'default' ? ' (default – check)' : ''}`, similar.join(', ')])))
+
+md.push('## Hidden (not in the sheet, kept in vehicles.ts with `hidden: true`)', '')
+md.push(mdTable(['id', 'brand', 'model', 'type'], toHide.map((v) => [v.id, v.brand, v.model, v.type])))
 
 md.push('## Skipped', '')
 md.push(mdTable(['CSV', 'vehicle', 'reason'], report.skipped))
@@ -335,9 +368,18 @@ await fs.mkdir(PATHS.backup, { recursive: true })
 const backupFile = path.join(PATHS.backup, `vehicles-${timestamp()}.ts`)
 await fs.writeFile(backupFile, original)
 
-const block = `\n  // ─── Berechnungstabelle des Fahrzeughalters 2026 — ${report.newVehicles.length} Fahrzeuge (nur Verbrauch) ───\n` +
+const FIELDS = ['electricKwh100km', 'fuelL100km', 'co2DirectGkm', 'dataQuality', 'sourceNote', 'rangeKm',
+  'usableBatteryKwh', 'weightKg', 'topographyKwh', 'powerKw', 'powerPs', 'co2WltpGkm', 'source']
+const lit = (x) => (typeof x === 'number' ? jsNumber(x) : jsString(x))
+let text = original
+for (const { id, data } of report.matches) {
+  for (const k of FIELDS) text = data[k] == null ? removeField(text, id, k) : setField(text, id, k, lit(data[k]))
+  text = removeField(text, id, 'hidden')
+}
+for (const v of toHide) text = setField(text, v.id, 'hidden', 'true')
+const block = `\n  // ─── Berechnungsblatt des Auftraggebers 2026 — ${report.newVehicles.length} neue Fahrzeuge ───\n` +
   report.newVehicles.map(({ entry }) => renderEntry(entry)).join('\n')
-await fs.writeFile(PATHS.vehicles, appendEntries(original, block))
+await fs.writeFile(PATHS.vehicles, appendEntries(text, block))
 
 try {
   const { vehicles: after } = await loadTsModule(PATHS.vehicles)
@@ -346,9 +388,19 @@ try {
   if (new Set(after.map((v) => v.id)).size !== after.length) throw new Error('duplicate ids')
   const ref = after.find((v) => v.isReference)
   if (JSON.stringify(ref) !== JSON.stringify(existing.find((v) => v.isReference))) throw new Error('reference entry changed')
+  const hidden = after.filter((v) => v.hidden).length
+  if (hidden !== toHide.length) throw new Error(`expected ${toHide.length} hidden, found ${hidden}`)
+  for (const { id, data } of report.matches) {
+    const v = after.find((x) => x.id === id)
+    if (!v || v.electricKwh100km !== data.electricKwh100km || v.fuelL100km !== data.fuelL100km || v.source !== SOURCE) {
+      throw new Error(`overwrite of ${id} failed`)
+    }
+  }
+  const before = new Map(existing.map((v) => [v.id, v.image]))
+  for (const v of after) if (before.has(v.id) && before.get(v.id) !== v.image) throw new Error(`photo of ${v.id} changed`)
 } catch (err) {
   await fs.writeFile(PATHS.vehicles, original)
   console.error(`\nApply failed, vehicles.ts restored: ${err.message}`)
   process.exit(1)
 }
-console.log(`\nApplied. Backup: ${path.relative(p(), backupFile)} · vehicles.ts now has ${existing.length + report.newVehicles.length} vehicles.`)
+console.log(`\nApplied. Backup: ${path.relative(p(), backupFile)} · vehicles.ts now has ${existing.length + report.newVehicles.length} vehicles (${report.matches.length} overwritten, ${report.newVehicles.length} new, ${toHide.length} hidden).`)
